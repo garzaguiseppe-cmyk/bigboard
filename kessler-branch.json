@@ -1,12 +1,11 @@
 {
   "id": "kessler",
   "board": "2022",
-  "title": "WALKER KESSLER — THE DATA BRANCH",
-  "subtitle": "2022 class · #16 · Auburn",
-  "rareLabel": "RARE AIR — the highest block RATE of the modern era",
+  "title": "WALKER KESSLER · THE DATA BRANCH",
+  "subtitle": "2022 class · Auburn",
   "fingerprint": {
-    "title": "RAW BLOCKS vs. THE RATE CROWN",
-    "text": "Down the bottom: the raw kings. <b>David Robinson's 207</b> (1986) is still the single-season record; <b>Shawn James blocked 6.5 a game</b>, the most ever. But block <b>rate</b> — the share of opponent shots you erase — is Kessler's. His <b>20.3%</b> is the best in over a decade, past even Anthony Davis's record-setting Kentucky team. Dots are single-season college numbers; older block rates are estimates."
+    "title": "BLOCKS PER GAME AND BLOCK PERCENTAGE",
+    "text": "Single college seasons. Older block percentages are estimates."
   },
   "axis": {
     "x": {
@@ -80,8 +79,6 @@
         "TS%"
       ]
     ],
-    "per40": "A <b>20.3% block rate</b> — the highest in over a decade. Robinson and James blocked more per game; nobody since has erased a bigger <b>share</b> of shots.",
-    "note": "\"Least fun player in the country to shoot over.\"",
     "card": {
       "x": 1280,
       "y": 1600,
@@ -108,22 +105,10 @@
           true
         ],
         [
-          "NCAA rec",
-          "BPG",
-          true
-        ],
-        [
           "6'10\"",
           "HT"
         ]
       ],
-      "became": "Averaged <b>6.5 blocks a game</b> — the highest single-season mark in NCAA history. Pure rim volume.",
-      "rel": {
-        "tag": "Most blocks/game ever",
-        "text": "the raw per-game record (6.53)",
-        "lx": 2160,
-        "ly": 773
-      },
       "card": {
         "x": 2380,
         "y": 780,
@@ -162,13 +147,6 @@
           "BLK%"
         ]
       ],
-      "became": "<b>207 blocks in a season</b> — still the all-time record, set the first year blocks were tracked. And 22.7 / 13.0 on top. The Admiral.",
-      "rel": {
-        "tag": "The all-time record",
-        "text": "207 blocks — most ever, way back in '86",
-        "lx": 1942,
-        "ly": 1190
-      },
       "card": {
         "x": 2360,
         "y": 360,
@@ -207,14 +185,6 @@
           "FG%"
         ]
       ],
-      "became": "National POY → <b>generational two-way superstar</b>. Made Kentucky the best shot-blocking team ever — at a rate 6.6 points below Kessler's.",
-      "rel": {
-        "tag": "The benchmark",
-        "text": "record-team blocker — Kessler's rate beat it",
-        "lx": 1280,
-        "ly": 1132,
-        "align": "right"
-      },
       "card": {
         "x": 150,
         "y": 1030,
@@ -253,14 +223,6 @@
           "FG%"
         ]
       ],
-      "became": "#2 overall, the unicorn from the same 2022 class → <b>All-Rookie, All-Defensive</b>. More offence, lower block rate.",
-      "rel": {
-        "tag": "Class of 2022 twin",
-        "text": "the other historic 2022 blocker",
-        "lx": 930,
-        "ly": 1273,
-        "align": "right"
-      },
       "card": {
         "x": 150,
         "y": 480,

@@ -1,12 +1,11 @@
 {
   "id": "jwill",
   "board": "2022",
-  "title": "JALEN WILLIAMS — THE DATA BRANCH",
-  "subtitle": "2022 class · #24 · Santa Clara (WCC)",
-  "rareLabel": "RARE AIR — high scoring AND elite efficiency",
+  "title": "JALEN WILLIAMS · THE DATA BRANCH",
+  "subtitle": "2022 class · Santa Clara (WCC)",
   "fingerprint": {
-    "title": "THE SMALL-SCHOOL TWO-WAY WING",
-    "text": "Wings from small conferences who scored a ton AND at absurd efficiency — the profile that keeps translating to NBA stardom. Jalen did it with a <b>7'2\" wingspan</b> nobody in the WCC could bother. Dots are draft-year college numbers."
+    "title": "POINTS AND TRUE SHOOTING",
+    "text": "Final college season before the draft"
   },
   "axis": {
     "x": {
@@ -79,8 +78,6 @@
         true
       ]
     ],
-    "per40": "The only player in the country at <b>18 / 4 / 4</b> on <b>56% inside</b> and <b>40% from three</b> — a jumbo two-way wing hiding in the WCC.",
-    "note": "\"Mid-major steal — the arms and the efficiency don't lie.\"",
     "card": {
       "x": 1300,
       "y": 1600,
@@ -119,13 +116,6 @@
           "RPG"
         ]
       ],
-      "became": "Last pick of the first round → <b>All-NBA-level shot-making wing</b>. The efficiency-and-passing blueprint.",
-      "rel": {
-        "tag": "Efficiency match",
-        "text": "efficient scoring wing who translated",
-        "lx": 1377,
-        "ly": 603
-      },
       "card": {
         "x": 2360,
         "y": 470,
@@ -163,13 +153,6 @@
           "3P%"
         ]
       ],
-      "became": "Mid-major unknown → <b>9× All-Star, All-NBA two-way wing</b>. The length-and-scoring ceiling.",
-      "rel": {
-        "tag": "The ceiling",
-        "text": "long two-way wing from a small school",
-        "lx": 1412,
-        "ly": 1047
-      },
       "card": {
         "x": 2380,
         "y": 1120,
@@ -207,14 +190,6 @@
           "APG"
         ]
       ],
-      "became": "Aztec forward → <b>2× Finals MVP, 2× DPOY</b>. The giant-hands two-way archetype.",
-      "rel": {
-        "tag": "The dream",
-        "text": "small-school wing, all-time defender",
-        "lx": 952,
-        "ly": 1158,
-        "align": "right"
-      },
       "card": {
         "x": 150,
         "y": 1040,

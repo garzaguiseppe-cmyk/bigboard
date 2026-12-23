@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tari Eason — The Data Branch · Guiseppe Drafts</title>
+<title>Tari Eason · The Data Branch · Guiseppe Drafts</title>
 <style>
-  @font-face{ font-family:'Base Mono'; src:url('base-mono.otf') format('opentype'); font-weight:400 900; font-style:normal; font-display:swap; }
   :root{
     --ink:#0a0a0a; --paper:#ffffff; --muted:#666; --faint:#9a9a9a; --line:#e6e6e6; --red:#d0021b;
-    --mono:'Base Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
     --sans:Arial, Helvetica, 'Liberation Sans', sans-serif;
   }
   *{box-sizing:border-box}
@@ -21,14 +19,14 @@
     display:flex;align-items:center;justify-content:space-between;
     padding:0 18px;background:rgba(255,255,255,.9);backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
   .tb-left{display:flex;align-items:center;gap:16px;min-width:0}
-  .back{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  .back{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
     border:1.5px solid var(--line);border-radius:7px;padding:7px 10px;white-space:nowrap}
   .back:hover{border-color:var(--ink);color:var(--ink)}
-  .tb-tt .k{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.02em}
+  .tb-tt .k{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.02em}
   .tb-tt .s{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
   .tb-tt .s b{color:var(--red)}
   .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-  .btn{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  .btn{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
     border:1.5px solid var(--ink);background:#fff;color:var(--ink);padding:7px 11px;border-radius:7px;cursor:pointer;transition:background .15s,color .15s}
   .btn:hover{background:var(--ink);color:#fff}
   .btn.red{border-color:var(--red);color:var(--red)}
@@ -46,7 +44,7 @@
   .dot.eason{border-color:var(--red);width:26px;height:26px;transform:translate(-13px,-13px);background:var(--red)}
   .dot:hover{box-shadow:0 0 0 6px rgba(0,0,0,.08)}
   .dot.eason:hover{box-shadow:0 0 0 8px rgba(208,2,27,.14)}
-  .dotlab{position:absolute;font-family:var(--mono);font-size:13px;font-weight:700;white-space:nowrap;
+  .dotlab{position:absolute;font-family:var(--sans);font-size:13px;font-weight:700;white-space:nowrap;
     transform:translate(-50%,0);z-index:5;pointer-events:none;text-shadow:0 1px 2px #fff,0 0 2px #fff}
   .dotlab .sub{display:block;font-family:var(--sans);font-weight:400;font-size:11px;color:var(--muted);text-align:center}
   .dotlab.eason{color:var(--red)}
@@ -54,29 +52,19 @@
   .card{position:absolute;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px 18px;
     z-index:6;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.08)}
   .card.hero{border-color:var(--red);border-width:2.5px}
-  .card .nm{font-family:var(--mono);font-weight:700;font-size:20px;letter-spacing:.01em}
+  .card .nm{font-family:var(--sans);font-weight:700;font-size:20px;letter-spacing:.01em}
   .card.hero .nm{font-size:24px}
   .card .meta{font-size:11px;color:var(--muted);letter-spacing:.03em;margin-top:1px}
-  .slot{margin-top:11px;height:96px;border:1.5px dashed #c9c9c9;border-radius:8px;background:#f2f2f2;
-    display:flex;align-items:center;justify-content:center;color:#a6a6a6;font-size:11px;text-align:center;padding:8px}
-  .card.hero .slot{height:120px}
+  .player-photo{display:block;width:100%;height:140px;object-fit:contain;margin-top:10px}
+  .card.hero .player-photo{height:190px}
   .statline{margin-top:11px;display:flex;gap:14px;flex-wrap:wrap}
   .stat{min-width:44px}
-  .stat .v{font-family:var(--mono);font-weight:700;font-size:19px;line-height:1}
+  .stat .v{font-family:var(--sans);font-weight:700;font-size:19px;line-height:1}
   .stat .l{font-size:9.5px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
   .stat.hi .v{color:var(--red)}
-  .per40{margin-top:10px;font-size:12px;line-height:1.45;background:#fff5f5;border-left:3px solid var(--red);padding:7px 10px;border-radius:0 6px 6px 0}
-  .per40 b{color:var(--red);font-family:var(--mono)}
-  .outcome{margin-top:10px;font-size:12.5px;line-height:1.45;color:#333;border-top:1px solid var(--line);padding-top:9px}
-  .outcome .tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.05em;background:var(--ink);color:#fff;padding:2px 7px;border-radius:4px;margin-bottom:6px}
-  .card.hero .outcome .tag{background:var(--red)}
-  .note{margin-top:9px;font-size:12px;font-style:italic;color:#444;line-height:1.4}
-
-  .connlab{position:absolute;font-family:var(--sans);font-size:11.5px;line-height:1.35;color:var(--red);max-width:190px;z-index:4;pointer-events:none;text-shadow:0 1px 2px #fff}
-  .connlab b{font-family:var(--mono);text-transform:uppercase;font-size:10px;letter-spacing:.05em;display:block;color:#7a0010}
 
   .planetag{position:absolute;font-family:var(--sans);z-index:3;pointer-events:none}
-  .axistitle{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.08em;color:#333}
+  .axistitle{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.08em;color:#333}
   .axisnote{font-size:12px;color:var(--faint);max-width:230px;line-height:1.4}
 
   .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;
@@ -101,8 +89,8 @@
     <div class="tb-left">
       <a class="back" href="2022.html">&larr; 2022 board</a>
       <div class="tb-tt">
-        <div class="k" id="ttl">TARI EASON — THE DATA BRANCH</div>
-        <div class="s" id="sub">2022 class · #12 · LSU &nbsp;·&nbsp; <b>zoom-out data view</b></div>
+        <div class="k" id="ttl">TARI EASON · THE DATA BRANCH</div>
+        <div class="s" id="sub">2022 class · LSU</div>
       </div>
     </div>
     <div class="controls">
@@ -134,10 +122,9 @@
 
       <div class="planetag axistitle" style="left:1300px;top:1545px;transform:translateX(-50%)">STEALS / GAME →</div>
       <div class="planetag axistitle" style="left:770px;top:940px;transform:rotate(-90deg);transform-origin:left top">BLOCKS / GAME →</div>
-      <div class="planetag axisnote" style="left:1715px;top:452px">RARE AIR — high steals <i>and</i> high blocks. Almost no forwards live here.</div>
       <div class="planetag" style="left:900px;top:300px;max-width:520px">
-        <div class="axistitle" style="color:#111">THE DEFENDER FINGERPRINT</div>
-        <div class="axisnote" style="max-width:520px;margin-top:4px">Every prospect on this plane is a do-everything forward who steals <b>and</b> blocks at a rare rate — while carrying the same question Eason carries: <i>can the offence catch up?</i> The dots are their draft-year college numbers. Where they landed in the NBA is on their cards.</div>
+        <div class="axistitle" style="color:#111">STEALS AND BLOCKS</div>
+        <div class="axisnote" style="max-width:520px;margin-top:4px">Final college season</div>
       </div>
 
       <div id="players"></div>
@@ -146,35 +133,21 @@
 
   <div class="legend">
     <div class="row"><span class="sw e"></span> Tari Eason (2022)</div>
-    <div class="row"><span class="sw c"></span> Historical comp — draft-year college numbers</div>
-    <div class="row"><span class="rl"></span> proximity to Eason's profile</div>
+    <div class="row"><span class="sw c"></span> Other players in their final college season</div>
+    <div class="row"><span class="rl"></span> Comparison with Eason</div>
   </div>
-  <div class="src">Data: Sports-Reference (CBB). Dots plotted from real per-game numbers.</div>
+  <div class="src">Source &middot; Sports Reference College Basketball</div>
   <div class="hint" id="hint"><b>Scroll</b> to zoom · <b>drag</b> to pan · <b>click</b> a player to zoom in</div>
 </div>
 
 <!-- Local-preview fallback. The live site loads eason-branch.json; this copy only runs when opened as a local file (fetch blocked on file://). -->
 <script type="application/json" id="fallback">
-{"id":"eason","board":"2022","title":"TARI EASON — THE DATA BRANCH","subtitle":"2022 class · #12 · LSU",
-"axis":{"x":{"stat":"spg","label":"STEALS / GAME","min":1.0,"max":2.8,"p0":900,"p1":2300},"y":{"stat":"bpg","label":"BLOCKS / GAME","min":0.6,"max":2.0,"p0":1500,"p1":500}},
-"subject":{"key":"eason","name":"Tari Eason","team":"LSU","meta":"LSU · Sophomore · 2021-22  |  Drafted #17, 2022 (Houston)","spg":1.9,"bpg":1.1,"hero":true,
-"stats":[["16.9","PPG"],["6.6","RPG"],["1.9","STL",true],["1.1","BLK",true],["52 / 36","FG% / 3P%"],["~62%","TS%"]],
-"per40":"The catch: he did it in just <b>24.4 min/g</b> off the bench (SEC 6th Man of the Year). Per 40, that's <b>3.1 steals + 1.8 blocks</b> — the most disruptive per-minute profile on this whole plane.",
-"note":"\"Freak defender — the question is whether he can be good enough on offence.\"","card":{"x":1330,"y":1470,"w":560,"h":360}},
-"comps":[
-{"key":"covington","name":"Robert Covington","meta":"Tennessee State · Senior · 2012-13  |  Undrafted, 2013","spg":2.3,"bpg":1.7,
-"stats":[["17.0","PPG"],["8.0","RPG"],["2.3","STL",true],["1.7","BLK",true],["42%","career 3P"]],
-"became":"Led the NBA in steals (2018) &amp; made <b>All-Defensive First Team</b>. The prototype 3&amp;D wing — exactly the shooting leap Eason needs.",
-"rel":{"tag":"Closest match","text":"dual steal + block freak → became All-Defense 3&amp;D","lx":1720,"ly":900},"card":{"x":2360,"y":470,"w":430,"h":300}},
-{"key":"crowder","name":"Jae Crowder","meta":"Marquette · Senior · 2011-12  |  Drafted #34, 2012","spg":2.5,"bpg":1.0,
-"stats":[["17.5","PPG"],["8.4","RPG"],["2.5","STL",true],["1.0","BLK"],["35%","3P%"]],
-"became":"Big East POY → <b>12-year NBA starter</b>, 3&amp;D forward, started in two Finals (2020, 2021). The dependable floor.",
-"rel":{"tag":"The floor","text":"steals-heavy motor forward → 12-yr 3&amp;D starter","lx":1840,"ly":1120},"card":{"x":2380,"y":1120,"w":430,"h":300}},
-{"key":"draymond","name":"Draymond Green","meta":"Michigan State · Senior · 2011-12  |  Drafted #35, 2012","spg":1.5,"bpg":1.0,
-"stats":[["16.2","PPG"],["10.6","RPG"],["3.8","AST"],["1.5","STL",true],["1.0","BLK",true]],
-"became":"Consensus National POY → <b>4× champion, DPOY, 4× All-Star</b>. Fewer college steals, but the do-everything brain. The dream ceiling.",
-"rel":{"tag":"The ceiling","text":"do-everything POY → defensive superstar &amp; hub","lx":1360,"ly":1120,"align":"right"},"card":{"x":150,"y":1060,"w":430,"h":330}}
-]}
+{
+"title":"TARI EASON · THE DATA BRANCH",
+"axis":{"x":{"stat":"spg","short":"stl","label":"STEALS / GAME","min":1.0,"max":2.8,"p0":900,"p1":2300,"ticks":[1.0,1.5,2.0,2.5],"rare":2.0,"per40":{"label":"STEALS / 40 MIN","min":1.5,"max":3.5,"ticks":[1.5,2.0,2.5,3.0,3.5],"rare":2.6}},"y":{"stat":"bpg","short":"blk","label":"BLOCKS / GAME","min":0.6,"max":2.0,"p0":1500,"p1":500,"ticks":[0.6,1.0,1.4,1.8],"rare":1.4,"per40":{"label":"BLOCKS / 40 MIN","min":0.8,"max":2.4,"ticks":[0.8,1.2,1.6,2.0,2.4],"rare":1.6}}},
+"subject":{"key":"eason","name":"Tari Eason","meta":"LSU · Sophomore · 2021-22  |  Drafted #17, 2022 (Houston)","spg":1.9,"bpg":1.1,"mpg":24.4,"hero":true,"photo":"eason-pic.jpg","stats":[["16.9","PPG"],["6.6","RPG"],["1.9","STL",true],["1.1","BLK",true],["52 / 36","FG% / 3P%"],["~62%","TS%"]],"card":{"x":1330,"y":1600,"w":560,"h":360}},
+"comps":[{"key":"covington","name":"Robert Covington","meta":"Tennessee State · Senior · 2012-13  |  Undrafted, 2013","photo":"covington.jpg","spg":2.3,"bpg":1.7,"mpg":31.0,"stats":[["17.0","PPG"],["8.0","RPG"],["2.3","STL",true],["1.7","BLK",true],["42%","career 3P"]],"card":{"x":2360,"y":470,"w":430,"h":300}},{"key":"crowder","name":"Jae Crowder","meta":"Marquette · Senior · 2011-12  |  Drafted #34, 2012","photo":"crowder.jpg","spg":2.5,"bpg":1.0,"mpg":32.9,"stats":[["17.5","PPG"],["8.4","RPG"],["2.5","STL",true],["1.0","BLK"],["35%","3P%"]],"card":{"x":2380,"y":1120,"w":430,"h":300}},{"key":"draymond","name":"Draymond Green","meta":"Michigan State · Senior · 2011-12  |  Drafted #35, 2012","photo":"draymond.jpg","spg":1.5,"bpg":1.0,"mpg":34.8,"stats":[["16.2","PPG"],["10.6","RPG"],["3.8","AST"],["1.5","STL",true],["1.0","BLK",true]],"card":{"x":150,"y":1060,"w":430,"h":330}}]
+}
 </script>
 
 <script>
@@ -188,11 +161,9 @@
     return arr.map(function(t){ return '<div class="stat'+(t[2]?' hi':'')+'"><div class="v">'+t[0]+'</div><div class="l">'+t[1]+'</div></div>'; }).join('');
   }
   function cardHTML(p,hero){
-    var body = hero
-      ? '<div class="per40">'+p.per40+'</div>'+(p.note?'<div class="note">'+p.note+'</div>':'')+'<div class="slot">[ photo slot — drop '+p.key+'.jpg ]</div>'
-      : '<div class="outcome"><span class="tag">Became</span><br>'+p.became+'</div><div class="slot">[ photo slot ]</div>';
+    var body = p.photo ? '<img class="player-photo" src="'+p.photo+'" alt="'+p.name+'" draggable="false">' : '';
     return '<div class="card'+(hero?' hero':'')+'" style="left:'+p.card.x+'px;top:'+p.card.y+'px;width:'+p.card.w+'px" data-focus="'+p.key+'">'
-      +'<div class="nm">'+p.name+'</div><div class="meta">'+p.meta+'</div>'
+      +'<div class="nm">'+p.name+'</div><div class="meta">'+p.meta+(p.mpg?' &middot; '+p.mpg+' min/game':'')+'</div>'
       +'<div class="statline">'+statHTML(p.stats)+'</div>'+body+'</div>';
   }
   function clampAnchor(dx,dy,c){ var x=Math.max(c.x,Math.min(c.x+c.w,dx)), y=Math.max(c.y,Math.min(c.y+(c.h||300),dy)); return [x,y]; }
@@ -214,7 +185,7 @@
     comps.forEach(function(c){ var a=clampAnchor(c.x,c.y,c.card); g+='<path d="M'+c.x+' '+c.y+' L'+a[0]+' '+a[1]+'" stroke="#111" stroke-width="1" stroke-opacity=".35" fill="none"/>'; });
     document.getElementById('genleaders').innerHTML=g;
 
-    // DOM: dots, labels, connlabs, cards
+    // DOM: dots, labels, cards
     var h='';
     h+='<div class="dot eason" style="left:'+subj.x+'px;top:'+subj.y+'px" data-focus="'+subj.key+'"></div>';
     h+='<div class="dotlab eason" style="left:'+subj.x+'px;top:'+(subj.y+25)+'px">'+subj.name.toUpperCase()+'<span class="sub">'+subj.spg+' stl · '+subj.bpg+' blk</span></div>';
@@ -223,7 +194,6 @@
       h+='<div class="dot" style="left:'+c.x+'px;top:'+c.y+'px" data-focus="'+c.key+'"></div>';
       h+='<div class="dotlab" style="left:'+c.x+'px;top:'+(above?(c.y-30):(c.y+25))+'px'+(above?';transform:translate(-50%,-100%)':'')+'">'
         +c.name.split(' ').pop().toUpperCase()+'<span class="sub">'+c.spg+' stl · '+c.bpg+' blk</span></div>';
-      if(c.rel) h+='<div class="connlab" style="left:'+c.rel.lx+'px;top:'+c.rel.ly+'px'+(c.rel.align==='right'?';text-align:right':'')+'"><b>'+c.rel.tag+'</b>'+c.rel.text+'</div>';
     });
     h+=cardHTML(subj,true);
     comps.forEach(function(c){ h+=cardHTML(c,false); });
@@ -262,7 +232,7 @@
 
   // Load data: live site => JSON file; local file:// => embedded fallback.
   function loadFallback(){ try{ return JSON.parse(document.getElementById('fallback').textContent); }catch(e){ return null; } }
-  fetch('eason-branch.json').then(function(r){ if(!r.ok) throw 0; return r.json(); })
+  fetch('eason-branch.json?v=2').then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(d){ build(d); })
     .catch(function(){ var d=loadFallback(); if(d) build(d); });
 })();

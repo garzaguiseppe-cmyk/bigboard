@@ -1,4 +1,4 @@
-/* Guiseppe Drafts — Google Analytics 4 (G-0TX5VKF69K) with Google Consent Mode v2.
+/* Guiseppe Drafts, Google Analytics 4 (G-0TX5VKF69K) with Google Consent Mode v2.
    Consent-first / opt-in: NOTHING is requested from Google, no gtag.js, no cookies,
    no pings, and no events occur before the visitor explicitly accepts.
    No Google Tag Manager. No Google Ads / Signals / personalisation. One tag per page. */

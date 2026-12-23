@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2022 Big Board — Guiseppe Drafts</title>
-<!-- ═══ COPYRIGHT / PROVENANCE (edit here) — dateCreated = when the ORIGINAL board was made (2022-06-23T19:47:00+12:00, NZST); datePublished = when this WEB EDITION went live (2026-07-18); dateModified = last web update; version = the WEB-EDITION version (1.0), which is deliberately separate from the revision-table entries below. Update these in the JSON-LD above AND the provenance line under the subtitle. ═══ -->
+<title>2022 Big Board | Guiseppe Drafts</title>
+<!-- Keep the three dates in the structured data and under the board title in sync. -->
 <meta name="author" content="Guiseppe Garza">
 <meta name="copyright" content="© 2026 Guiseppe Garza. All rights reserved.">
-<meta name="description" content="Guiseppe Garza's 2022 NBA Draft big board — tiered rankings, scouting takes, comps, and interactive data branches.">
+<meta name="description" content="Guiseppe Garza's 2022 NBA Draft big board with player rankings, notes and comparisons.">
 <link rel="canonical" href="https://www.guiseppedrafts.net/2022">
 <script type="application/ld+json">
 {
@@ -28,7 +28,6 @@
  "dateCreated": "2022-06-23T19:47:00+12:00",
  "datePublished": "2026-07-18",
  "dateModified": "2026-12-23",
- "version": "1.0",
  "inLanguage": "en",
  "creativeWorkStatus": "Published",
  "genre": "NBA Draft analysis",
@@ -70,8 +69,7 @@
   .nav a{margin:0 10px}
   h1.title{font-family:var(--mono);font-weight:700;line-height:.98;letter-spacing:.01em;
     text-transform:uppercase;font-size:clamp(38px,8vw,74px);margin:30px 0 4px;text-align:left}
-  .subtitle{font-family:var(--sans);color:var(--muted);font-size:14px;text-align:left;letter-spacing:.02em}
-  .subtitle b{color:var(--ink)}
+  .subtitle{max-width:60ch;margin:12px 0 0;font:15px/1.45 var(--sans);color:var(--ink);text-wrap:pretty}
 
   .tier-group{display:flex;align-items:center;gap:0;margin:52px 0}
   .tier-frame{flex:1 1 auto;min-width:0;border:3px solid var(--rule);border-radius:20px;padding:10px 24px 6px}
@@ -151,7 +149,9 @@
   .revcloud{position:absolute;pointer-events:none;overflow:visible;z-index:3}
   :root{--red:#d0021b}
   .foot-legal{text-transform:none;letter-spacing:0;margin-top:9px;line-height:1.8;font-size:11.5px}.foot-legal a{border-bottom:1px solid #cfcfcf}
-  .provenance{font-family:var(--sans);font-size:11px;letter-spacing:.03em;color:#9a9a9a;margin:8px 0 0;line-height:1.5;text-transform:none}.provenance .pc{color:#666;font-weight:700}
+  .provenance{display:grid;grid-template-columns:max-content max-content;gap:2px 20px;
+    margin:14px 0 0;font:12px/1.45 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+  .provenance dd{margin:0;color:#444}
 </style>
 <script defer src="consent.js?v=1"></script>
 </head>
@@ -167,69 +167,72 @@
     <aside class="revtable">
       <div class="rt-h">Revisions</div>
       <table><tbody>
-        <tr><td class="n">1</td><td>Tari Eason &mdash; data branch added</td><td class="d">Jul 2026</td></tr>
-        <tr><td class="n">2</td><td>Williams, Kessler &amp; Chet &mdash; data branches</td><td class="d">Jul 2026</td></tr>
+        <tr><td class="n">1</td><td>Data branch added for Tari Eason</td><td class="d">Jul 2026</td></tr>
+        <tr><td class="n">2</td><td>Data branches for Williams, Kessler &amp; Chet</td><td class="d">Jul 2026</td></tr>
       </tbody></table>
     </aside>
     <h1 class="title">2022 NBA<br>Draft<br>Big Board</h1>
-    <div class="subtitle"><b>G's Big Board</b> &nbsp;·&nbsp; 2022 class &nbsp;·&nbsp; Paolo = Carmelo Anthony = I want nothing of it.</div>
-    <!-- Original board created: 2022-06-23T19:47:00+12:00 (NZST). Web edition: published 2026-07-18, last updated 2026-12-23, version 1.0. -->
-    <div class="provenance">Guiseppe Garza &nbsp;·&nbsp; Original board created 23 June 2022 &nbsp;·&nbsp; Web edition published 18 July 2026 &nbsp;·&nbsp; Last updated 23 December 2026 &nbsp;·&nbsp; Web v1.0 &nbsp;·&nbsp; <span class="pc">Original analysis © Guiseppe Garza</span></div>
+    <p class="subtitle">Paolo = Carmelo Anthony = I want nothing of it.</p>
+    <dl class="provenance">
+      <dt>Original board</dt><dd><time datetime="2022-06-23">23 June 2022</time></dd>
+      <dt>Web edition</dt><dd><time datetime="2026-07-18">18 July 2026</time></dd>
+      <dt>Last updated</dt><dd><time datetime="2026-12-23">23 December 2026</time></dd>
+    </dl>
     <div id="board"></div>
     <a class="backhome" href="./">&larr; Back to home</a>
   </main>
 
   <footer class="site"><div class="wrap">
-    <div>Guiseppe Drafts — G's Big Board 2022</div>
+    <div>Guiseppe Drafts</div>
     <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span> &nbsp;·&nbsp; <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
   </div></footer>
 
 <script>
 /* ================================================================
-   EDIT THE BOARD HERE — same rules as the 2024 board.
+   EDIT THE BOARD HERE. Same rules as the 2024 board.
    • Reorder → move a { } block; ranks auto-update.
    • Add a photo → photo:"name.jpg"  • Add a clip → paste url:""
    ================================================================ */
 
 const PLAYERS = [
   { tier:"Tier 1", name:"Chet Holmgren", comp:"", photo:"chet.jpg",
-    note:"Safest #1.", branch:"chet", branchText:"Chet Holmgren by the numbers — the unicorn quadrant where rim protection meets a three-point stroke.", branchRev:2, clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Safest no 1", branch:"chet", branchText:"Blocks per game and three-point percentage", branchRev:2, clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 2", name:"Jabari Smith Jr.", comp:"", photo:"jabari.jpg",
-    note:"Most upside in the class.", clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Most upside", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 3", name:"Keegan Murray", comp:"", photo:"keegan.jpg",
-    note:"Mean — the least risk.", clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Mean - least risk", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 3", name:"Jaden Ivey", comp:"Westbrook / Teague", photo:"ivey.jpg",
-    note:"Mean — athletic enough to score in the NBA.", clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Mean - athletic enough to score in NBA", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 3", name:"Bennedict Mathurin", comp:"Danny Granger", photo:"mathurin.jpg",
-    note:"Athletic, a great defender and great on offence — just not quite as good as the others yet.", clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Athletic, great defender, great on offence - just not as good as the others atm.", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 4", name:"Paolo Banchero", comp:"Carmelo Anthony but average shooter", photo:"paolo.jpg",
     note:"", clips:[{label:"",url:""},{label:"",url:""}] },
-  { tier:"Tier 5", name:"Jeremy Sochan", comp:"Draymond Green (potential)", photo:"sochan.jpg",
-    note:"Potential Draymond Green — anchor your defence.", clips:[{label:"",url:""},{label:"",url:""}] },
+  { tier:"Tier 5", name:"Jeremy Sochan", comp:"", photo:"sochan.jpg",
+    note:"Potential Draymond Green - anchor your defence", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 5", name:"Johnny Davis", comp:"", photo:"johnny.jpg",
-    note:"Really good right now — ex-NBA player's kid.", clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Really good atm - ex NBA player dad", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 5", name:"Dyson Daniels", comp:"Patrick Beverley", photo:"dyson.jpg",
     note:"", clips:[{label:"",url:""},{label:"",url:""}] },
-  { tier:"Tier 6", name:"Ousmane Dieng", comp:"New age wing", photo:"dieng.jpg",
-    note:"Heaps of potential — not very good yet.", clips:[{label:"",url:""},{label:"",url:""}] },
-  { tier:"Tier 7", name:"Shaedon Sharpe", comp:"Bradley Beal (ceiling) / Dion Waiters (floor)", photo:"sharpe.jpg",
-    note:"MPJ-type risk and player — can go off but won't try on D. A potential Bradley Beal without the motor, so a huge risk. Second-most upside behind Jabari, and only this high because of it — could be top 5 with a motor, or he's Dion Waiters.", clips:[{label:"",url:""},{label:"",url:""}] },
+  { tier:"Tier 6", name:"Ousmane Dieng", comp:"", photo:"dieng.jpg",
+    note:"New age wing - heaps potential - not very good atm", clips:[{label:"",url:""},{label:"",url:""}] },
+  { tier:"Tier 7", name:"Shaedon Sharpe", comp:"", photo:"sharpe.jpg",
+    note:"MPJ risk and sort of player - can go off but will not try on D - potential Bradley Beal but doesn't have the motor - huge risk - Second most upside behind Jabari - only here because of upside - could be 5th if he had motor. Could be Dion Waiters.", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 8", name:"Tari Eason", comp:"", photo:"eason.jpg", fit:"contain",
-    note:"Freak defender — the question is whether he can be good enough on offence.",
-    branch:"eason", branchRev:1, clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Freak defender - question ability to be good on offence",
+    branch:"eason", branchText:"Steals and blocks per game", branchRev:1, clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 8", name:"Jalen Duren", comp:"", photo:"duren.jpg",
     note:"", clips:[{label:"",url:""},{label:"",url:""}] },
   { tier:"Tier 8", name:"AJ Griffin", comp:"", photo:"griffin.jpg",
-    note:"Good shooter — not gonna be good on D, too slow.", clips:[{label:"",url:""},{label:"",url:""}] },
+    note:"Good shooter - not gonna be good on D - too slow", clips:[{label:"",url:""},{label:"",url:""}] },
 
-  { tier:"Notable Mentions", name:"Jalen Williams", comp:"Joe Ingles with more athleticism / Khris Middleton-ish", photo:"jwilliams.jpg", noClips:true, note:"", branch:"jwill", branchText:"Jalen Williams by the numbers — the small-school two-way wings he statistically echoes.", branchRev:2 },
+  { tier:"Notable Mentions", name:"Jalen Williams", comp:"Joe Ingles with more athleticism / Khris Middleton-ish", photo:"jwilliams.jpg", noClips:true, note:"", branch:"jwill", branchText:"Points per game and true shooting percentage", branchRev:2 },
   { tier:"Notable Mentions", name:"TyTy Washington", comp:"", photo:"tyty.jpg", noClips:true, note:"" },
   { tier:"Notable Mentions", name:"Nikola Jovic", comp:"", photo:"jovic.jpg", noClips:true, note:"" },
   { tier:"Notable Mentions", name:"Patrick Baldwin Jr.", comp:"Davis Bertans", photo:"baldwin.jpg", noClips:true, note:"" },
-  { tier:"Notable Mentions", name:"Walker Kessler", comp:"Early-NBA Boban Marjanović, or Larry Sanders (Bucks)?", photo:"kessler.jpg", noClips:true, note:"", branch:"kessler", branchText:"Walker Kessler by the numbers — measured against the greatest shot-blocking seasons ever.", branchRev:2 },
+  { tier:"Notable Mentions", name:"Walker Kessler", comp:"Early-NBA Boban Marjanović, or Larry Sanders (Bucks)?", photo:"kessler.jpg", noClips:true, note:"", branch:"kessler", branchText:"Blocks per game and block percentage", branchRev:2 },
   { tier:"Notable Mentions", name:"Christian Braun", comp:"Bruce Brown", photo:"braun.jpg", noClips:true, note:"" },
   { tier:"Notable Mentions", name:"Mark Williams", comp:"Brook Lopez / Raef LaFrentz", photo:"markwilliams.jpg", noClips:true, note:"" },
-  { tier:"Notable Mentions", name:"Dalen Terry", comp:"Livingston — not as good and no post moves, but same movement style up and down the court", photo:"terry.jpg", noClips:true, note:"" },
+  { tier:"Notable Mentions", name:"Dalen Terry", comp:"Livingston - not as good and no post moves but same movement style up and down the court", photo:"terry.jpg", noClips:true, note:"" },
   { tier:"Notable Mentions", name:"Hugo Besson", comp:"", photo:"besson.jpg", noClips:true, note:"" }
 ];
 
@@ -262,20 +265,19 @@ function playerHTML(p, rank){
     : `<div class="name"><span class="num">${rank}.</span> ${esc(p.name)}</div>`;
   const comp = p.comp?`<div class="comp"><span class="lab">Realistic Comp</span>${markRed(p.comp)}</div>`:``;
   const note = p.note?`<p class="note">${markRed(p.note)}</p>`:``;
-  const branch = p.branch?`<a class="databranch" href="#branch" data-branch="${esc(p.branch)}"${p.branchRev?` data-rev="${esc(String(p.branchRev))}"`:``}><span class="db-k">&#9635; The Data Branch</span><span class="db-t">${p.branchText?esc(p.branchText):'Tari Eason by the numbers &mdash; and the historical forwards he could become.'}</span><span class="db-go">Open the data view &rarr;</span></a>`:``;
+  const branch = p.branch?`<a class="databranch" href="#branch" data-branch="${esc(p.branch)}"${p.branchRev?` data-rev="${esc(String(p.branchRev))}"`:``}><span class="db-k">&#9635; The Data Branch</span><span class="db-t">${esc(p.branchText)}</span><span class="db-go">Compare players &rarr;</span></a>`:``;
   const clipsHTML = (p.noClips || !(p.clips&&p.clips.some(c=>(c.label&&c.label.trim())||(c.url&&c.url.trim())))) ? `` : `<div class="clips">${p.clips.map(clipHTML).join("")}</div>`;
   return `<article class="player">${hero}${name}${comp}${note}${branch}${clipsHTML}</article>`;
 }
 const TIERS = {
   "Tier 1":"New age centre with guard skills.",
   "Tier 2":"Upside pick.",
-  "Tier 3":"Fairly safe picks — physical tools to not fail in the NBA.",
+  "Tier 3":"Fairly safe picks - physical tools to not fail in NBA.",
   "Tier 4":"Losing player, but talented and massive.",
   "Tier 5":"Solid role players.",
   "Tier 6":"Purely on potential.",
   "Tier 7":"Should be higher, but possibly dumb.",
-  "Tier 8":"Will be usable on NBA teams.",
-  "Notable Mentions":"Just outside the board."
+  "Tier 8":"Will be usable on NBA teams."
 };
 function render(){
   const root=document.getElementById('board');
@@ -287,14 +289,14 @@ function render(){
   root.innerHTML = groups.map(g=>{
     const cards = g.items.map(it=>playerHTML(it.p, it.rank)).join("");
     const d = TIERS[g.tier];
-    const desc = d ? `<span class="desc">${esc(d)}</span>` : `<span class="desc todo">add a tier description</span>`;
+    const desc = d ? `<span class="desc">${esc(d)}</span>` : ``;
     return `<div class="tier-group"><div class="tier-frame">${cards}</div><div class="tier-flag"><span class="lead"></span><div class="flag-box"><span class="num">${esc(g.tier)}</span>${desc}</div></div></div>`;
   }).join("");
 }
 render();
 </script>
-<script src="revision-clouds.js?v=2" defer></script>
-<script src="branch-panel.js?v=17" defer></script>
+<script src="revision-clouds.js?v=3" defer></script>
+<script src="branch-panel.js?v=18" defer></script>
 <script>(function(){var y=new Date().getFullYear();var e=document.getElementById("copyline");if(e)e.textContent="© "+(y>2026?("2026–"+y):"2026")+" Guiseppe Garza. All rights reserved.";})();</script>
 </body>
 </html>

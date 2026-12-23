@@ -1,12 +1,11 @@
 {
   "id": "keyonte",
   "board": "2023",
-  "title": "KEYONTE GEORGE — THE DATA BRANCH",
-  "subtitle": "2023 class · #16 · Baylor",
-  "rareLabel": null,
+  "title": "KEYONTE GEORGE · THE DATA BRANCH",
+  "subtitle": "2023 class · Baylor",
   "fingerprint": {
-    "title": "THE EFFICIENCY PANIC",
-    "text": "High-volume freshman scorers whose <b>shooting %</b> scared everyone off — and who became real NBA players anyway. Keyonte put up 15.3 a game on 37.6% shooting; the volume and shot-making were the signal, the efficiency was the noise. Dots are freshman-year college numbers."
+    "title": "POINTS AND TRUE SHOOTING",
+    "text": "Freshman season"
   },
   "axis": {
     "x": {
@@ -76,8 +75,6 @@
         "TS%"
       ]
     ],
-    "per40": "<b>15.3 a game</b> as a freshman — but on <b>37.6% shooting</b>. The volume was real; the efficiency scared people. It shouldn't have.",
-    "note": "\"Shot-making is a skill — the misses were volume, not a broken jumper.\"",
     "card": {
       "x": 1300,
       "y": 1600,
@@ -115,13 +112,6 @@
           "TS%"
         ]
       ],
-      "became": "#1 overall → <b>All-NBA superstar</b>. The freshman efficiency panic that aged terribly.",
-      "rel": {
-        "tag": "Same story",
-        "text": "doubted for efficiency, became a superstar",
-        "lx": 1990,
-        "ly": 1103
-      },
       "card": {
         "x": 2360,
         "y": 470,
@@ -159,13 +149,6 @@
           "TS%"
         ]
       ],
-      "became": "#8 pick → <b>20-a-game NBA scorer</b>. Downhill freshman bucket-getter.",
-      "rel": {
-        "tag": "Bucket-getter",
-        "text": "volume frosh guard who scored in the NBA",
-        "lx": 2007,
-        "ly": 686
-      },
       "card": {
         "x": 2380,
         "y": 1120,
@@ -202,14 +185,6 @@
           "APG"
         ]
       ],
-      "became": "#3 pick → <b>NBA champion, All-NBA</b>. Raw freshman shooter who rebuilt his jumper.",
-      "rel": {
-        "tag": "The rebuild",
-        "text": "shaky frosh shooting, fixed it",
-        "lx": 970,
-        "ly": 936,
-        "align": "right"
-      },
       "card": {
         "x": 150,
         "y": 1040,

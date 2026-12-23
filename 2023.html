@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2023 Big Board — Guiseppe Drafts</title>
-<!-- ═══ COPYRIGHT / PROVENANCE (edit here) — dateCreated = when the ORIGINAL board was made (2023-05-31T13:17:00+12:00, NZST); datePublished = when this WEB EDITION went live (2026-07-18); dateModified = last web update; version = the WEB-EDITION version (1.0), which is deliberately separate from the revision-table entries below. Update these in the JSON-LD above AND the provenance line under the subtitle. ═══ -->
+<title>2023 Big Board | Guiseppe Drafts</title>
+<!-- Keep the three dates in the structured data and under the board title in sync. -->
 <meta name="author" content="Guiseppe Garza">
 <meta name="copyright" content="© 2026 Guiseppe Garza. All rights reserved.">
-<meta name="description" content="Guiseppe Garza's 2023 NBA Draft big board — tiered rankings, scouting takes, comps, and interactive data branches.">
+<meta name="description" content="Guiseppe Garza's 2023 NBA Draft big board with player rankings, notes and comparisons.">
 <link rel="canonical" href="https://www.guiseppedrafts.net/2023">
 <script type="application/ld+json">
 {
@@ -28,7 +28,6 @@
  "dateCreated": "2023-05-31T13:17:00+12:00",
  "datePublished": "2026-07-18",
  "dateModified": "2026-12-23",
- "version": "1.0",
  "inLanguage": "en",
  "creativeWorkStatus": "Published",
  "genre": "NBA Draft analysis",
@@ -70,8 +69,7 @@
   .nav a{margin:0 10px}
   h1.title{font-family:var(--mono);font-weight:700;line-height:.98;letter-spacing:.01em;
     text-transform:uppercase;font-size:clamp(38px,8vw,74px);margin:30px 0 4px;text-align:left}
-  .subtitle{font-family:var(--sans);color:var(--muted);font-size:14px;text-align:left;letter-spacing:.02em}
-  .subtitle b{color:var(--ink)}
+  .subtitle{max-width:60ch;margin:12px 0 0;font:15px/1.45 var(--sans);color:var(--ink);text-wrap:pretty}
   main.wrap{position:relative}
   .revtable{position:absolute;top:4px;right:22px;width:262px;border:1.5px solid var(--ink);background:var(--paper);font-family:var(--sans);font-size:11px;line-height:1.3;z-index:5}
   .revtable .rt-h{border-bottom:1.5px solid var(--ink);padding:4px 8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
@@ -148,7 +146,9 @@
   .databranch .db-t{display:block;font-size:13.5px;color:#333;margin:5px 0 8px;line-height:1.4}
   .databranch .db-go{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.04em}
   .foot-legal{text-transform:none;letter-spacing:0;margin-top:9px;line-height:1.8;font-size:11.5px}.foot-legal a{border-bottom:1px solid #cfcfcf}
-  .provenance{font-family:var(--sans);font-size:11px;letter-spacing:.03em;color:#9a9a9a;margin:8px 0 0;line-height:1.5;text-transform:none}.provenance .pc{color:#666;font-weight:700}
+  .provenance{display:grid;grid-template-columns:max-content max-content;gap:2px 20px;
+    margin:14px 0 0;font:12px/1.45 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+  .provenance dd{margin:0;color:#444}
 </style>
 <script defer src="consent.js?v=1"></script>
 </head>
@@ -165,26 +165,29 @@
       <div class="rt-h">Revisions</div>
       <table>
         <tr><td class="n">1</td><td>Highlight videos added</td><td class="d">Jul 2026</td></tr>
-        <tr><td class="n">2</td><td>Jarace Walker &mdash; data branch added</td><td class="d">Jul 2026</td></tr>
-        <tr><td class="n">3</td><td>Keyonte George &mdash; data branch added</td><td class="d">Jul 2026</td></tr>
+        <tr><td class="n">2</td><td>Data branch added for Jarace Walker</td><td class="d">Jul 2026</td></tr>
+        <tr><td class="n">3</td><td>Data branch added for Keyonte George</td><td class="d">Jul 2026</td></tr>
       </table>
     </aside>
     <h1 class="title">2023 NBA<br>Draft<br>Big Board</h1>
-    <div class="subtitle"><b>G's Big Board</b> &nbsp;·&nbsp; 2023 class &nbsp;·&nbsp; the Wembanyama year</div>
-    <!-- Original board created: 2023-05-31T13:17:00+12:00 (NZST). Web edition: published 2026-07-18, last updated 2026-12-23, version 1.0. -->
-    <div class="provenance">Guiseppe Garza &nbsp;·&nbsp; Original board created 31 May 2023 &nbsp;·&nbsp; Web edition published 18 July 2026 &nbsp;·&nbsp; Last updated 23 December 2026 &nbsp;·&nbsp; Web v1.0 &nbsp;·&nbsp; <span class="pc">Original analysis © Guiseppe Garza</span></div>
+    <p class="subtitle">Just the first round picks</p>
+    <dl class="provenance">
+      <dt>Original board</dt><dd><time datetime="2023-05-31">31 May 2023</time></dd>
+      <dt>Web edition</dt><dd><time datetime="2026-07-18">18 July 2026</time></dd>
+      <dt>Last updated</dt><dd><time datetime="2026-12-23">23 December 2026</time></dd>
+    </dl>
     <div id="board"></div>
     <a class="backhome" href="./">&larr; Back to home</a>
   </main>
 
   <footer class="site"><div class="wrap">
-    <div>Guiseppe Drafts — G's Big Board 2023</div>
+    <div>Guiseppe Drafts</div>
     <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span> &nbsp;·&nbsp; <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
   </div></footer>
 
 <script>
 /* ================================================================
-   EDIT THE BOARD HERE — same rules as the other boards.
+   EDIT THE BOARD HERE. Same rules as the other boards.
    Colours in my notes = tiers.  Add a photo → photo:"name.jpg".
    ================================================================ */
 
@@ -192,36 +195,36 @@ const PLAYERS = [
   { tier:"The GOAT", name:"Victor Wembanyama", comp:"Ralph Sampson that wants to be KD", photo:"wemby.jpg",
     note:"GOAT.", clipRev:1, clips:[{label:"Pushing the ball up the court",url:"wemby-push.mp4"},{label:"Initiating offence from the 3pt line",url:"wemby-offence.mp4"}] },
 
-  { tier:"Top of the Draft", name:"Scoot Henderson", comp:"Russell Westbrook (better attitude)", photo:"scoot.jpg", noClips:true,
-    note:"All intangibles — got that dawg in him, an insane athlete, and he'll be mean." },
+  { tier:"Top of the Draft", name:"Scoot Henderson", comp:"Russell Westbrook", photo:"scoot.jpg", noClips:true,
+    note:"Intangibles - will be Russell Westbrook with better attitude - got that dawg in him - insane athlete - will be mean." },
   { tier:"Top of the Draft", name:"Jarace Walker", comp:"Andrei Kirilenko", photo:"jarace.jpg", noClips:true,
-    note:"Mean — high in the defensive analytics, and he can shoot (kinda)!", branch:"jarace", branchRev:2 },
+    note:"Mean - high in defensive analytic standings - can shoot (kinda)!", branch:"jarace", branchText:"Assists and combined steals and blocks per game", branchRev:2 },
 
   { tier:"NBA Players", name:"Brandon Miller", comp:"Jabari Smith skills / MPJ brain", photo:"bmiller.jpg", noClips:true, note:"" },
-  { tier:"NBA Players", name:"Amen Thompson", comp:"Jalen Green (speculative)", photo:"amen.jpg", noClips:true, note:"" },
+  { tier:"NBA Players", name:"Amen Thompson", comp:"Jalen Green spec", photo:"amen.jpg", noClips:true, note:"" },
   { tier:"NBA Players", name:"Cason Wallace", comp:"Tony Allen with an okay shot", photo:"cason.jpg", noClips:true,
-    note:"Jarace is taller, which is why he's in front — but same sort of impact." },
-  { tier:"NBA Players", name:"Anthony Black", comp:"", photo:"black.jpg", noClips:true, note:"Looks high-motor." },
+    note:"Jarace is taller which is why he's in front - same sorta impact tho." },
+  { tier:"NBA Players", name:"Anthony Black", comp:"", photo:"black.jpg", noClips:true, note:"Looks high motor." },
   { tier:"NBA Players", name:"Cam Whitmore", comp:"", photo:"whitmore.jpg", noClips:true,
-    note:"Man amongst boys — but doesn't really have the intangibles I'm looking for." },
-  { tier:"NBA Players", name:"Kobe Bufkin", comp:"", photo:"bufkin.jpg", noClips:true, note:"Looks good — higher potential than Lively." },
-  { tier:"NBA Players", name:"Dereck Lively II", comp:"", photo:"lively.jpg", noClips:true, note:"Will have a job because of his shot-blocking. He's good." },
+    note:"Man amongst boys - doesn't really have the intangibles I'm looking for." },
+  { tier:"NBA Players", name:"Kobe Bufkin", comp:"", photo:"bufkin.jpg", noClips:true, note:"Looks good - higher potential than Lively." },
+  { tier:"NBA Players", name:"Dereck Lively II", comp:"", photo:"lively.jpg", noClips:true, note:"Will have a job cos his shot blocking. He's good." },
 
-  { tier:"Probably G-League", name:"Ausar Thompson", comp:"", photo:"ausar.jpg", noClips:true, note:"Bumped up to 11 — ahead of GG." },
-  { tier:"Probably G-League", name:"GG Jackson", comp:"", photo:"gg.jpg", fit:"contain", noClips:true, note:"Legit — but personality concerns." },
+  { tier:"Probably G-League", name:"Ausar Thompson", comp:"", photo:"ausar.jpg", noClips:true, note:"Very meh. Update - Ausar moves to 11, in front of GG." },
+  { tier:"Probably G-League", name:"GG Jackson", comp:"", photo:"gg.jpg", fit:"contain", noClips:true, note:"Legit - personality concerns." },
   { tier:"Probably G-League", name:"Nick Smith Jr.", comp:"", photo:"nicksmith.jpg", noClips:true, note:"Looks pretty good." },
   { tier:"Probably G-League", name:"Taylor Hendricks", comp:"", photo:"hendricks.jpg", fit:"contain", noClips:true, note:"Looks okay, I guess." },
-  { tier:"Probably G-League", name:"Leonard Miller", comp:"", photo:"lmiller.jpg", noClips:true, note:"Looks unique offensively — no defence." },
+  { tier:"Probably G-League", name:"Leonard Miller", comp:"", photo:"lmiller.jpg", noClips:true, note:"Looks unique offensively - no defence." },
   { tier:"Probably G-League", name:"Bilal Coulibaly", comp:"", photo:"bilal.jpg", noClips:true, note:"High upside." },
-  { tier:"Probably G-League", name:"Keyonte George", comp:"", photo:"keyonte.jpg", noClips:true, note:"Good shooter — high upside.", branch:"keyonte", branchText:"Keyonte George by the numbers — the volume-scoring freshmen who beat the efficiency panic.", branchRev:3 },
+  { tier:"Probably G-League", name:"Keyonte George", comp:"", photo:"keyonte.jpg", noClips:true, note:"Good shooter - high upside.", branch:"keyonte", branchText:"Points per game and true shooting percentage", branchRev:3 },
   { tier:"Probably G-League", name:"Sidy Cissoko", comp:"", photo:"sidy.jpg", noClips:true, note:"" },
-  { tier:"Probably G-League", name:"Dariq Whitehead", comp:"", photo:"whitehead.jpg", noClips:true, note:"Looks okay — injury concerns." },
+  { tier:"Probably G-League", name:"Dariq Whitehead", comp:"", photo:"whitehead.jpg", noClips:true, note:"Looks okay - injury concerns." },
   { tier:"Probably G-League", name:"Gradey Dick", comp:"Duncan Robinson (peak)", photo:"dick.jpg", noClips:true,
-    note:"Mean shooter — can't defend. Absolute peak is Duncan Robinson." },
+    note:"Mean shooter - can't defend - absolute peak is Duncan Robinson." },
   { tier:"Probably G-League", name:"Kris Murray", comp:"", photo:"krismurray.jpg", noClips:true,
-    note:"Could be an okay role player — a touch more than the others; probably should be higher." },
-  { tier:"Probably G-League", name:"Maxence Prosper", comp:"", photo:"prosper.jpg", noClips:true, note:"Potential okay role player." },
-  { tier:"Probably G-League", name:"Brice Sensabaugh", comp:"Michael Redd", photo:"sensabaugh.jpg", noClips:true, note:"Potential okay role player." },
+    note:"Potential to be an okay role player - slightly more than the others - prob should be higher." },
+  { tier:"Probably G-League", name:"Maxence Prosper", comp:"", photo:"prosper.jpg", noClips:true, note:"Potential to be an okay role player." },
+  { tier:"Probably G-League", name:"Brice Sensabaugh", comp:"Michael Redd", photo:"sensabaugh.jpg", noClips:true, note:"Potential to be an okay role player." },
   { tier:"Probably G-League", name:"Jalen Hood-Schifino", comp:"", photo:"hoodschifino.jpg", noClips:true, note:"" },
   { tier:"Probably G-League", name:"Kobe Brown", comp:"", photo:"kobebrown.jpg", noClips:true, note:"" },
   { tier:"Probably G-League", name:"Maxwell Lewis", comp:"", photo:"maxwell.jpg", noClips:true, note:"" },
@@ -256,15 +259,13 @@ function playerHTML(p, rank){
     : `<div class="name"><span class="num">${rank}.</span> ${esc(p.name)}</div>`;
   const comp = p.comp?`<div class="comp"><span class="lab">Realistic Comp</span>${esc(p.comp)}</div>`:``;
   const note = p.note?`<p class="note">${esc(p.note)}</p>`:``;
-  const branch = p.branch?`<a class="databranch" href="#branch" data-branch="${esc(p.branch)}"${p.branchRev?` data-rev="${esc(String(p.branchRev))}"`:``}><span class="db-k">&#9635; The Data Branch</span><span class="db-t">${p.branchText?esc(p.branchText):'Jarace Walker by the numbers &mdash; and the two-way forwards he could become.'}</span><span class="db-go">Open the data view &rarr;</span></a>`:``;
+  const branch = p.branch?`<a class="databranch" href="#branch" data-branch="${esc(p.branch)}"${p.branchRev?` data-rev="${esc(String(p.branchRev))}"`:``}><span class="db-k">&#9635; The Data Branch</span><span class="db-t">${esc(p.branchText)}</span><span class="db-go">Compare players &rarr;</span></a>`:``;
   const clipsHTML = p.noClips ? `` : `<div class="clips"${p.clipRev?` data-rev="${p.clipRev}"`:``}>${(p.clips&&p.clips.length?p.clips:[{label:"",url:""},{label:"",url:""}]).map(clipHTML).join("")}</div>`;
   return `<article class="player">${hero}${name}${comp}${note}${branch}${clipsHTML}</article>`;
 }
 const TIERS = {
-  "The GOAT":"The clear #1 — a generational talent.",
-  "Top of the Draft":"Rounding out a top-3-heavy class.",
-  "NBA Players":"Through Lively — these guys should stick in the league.",
-  "Probably G-League":"From here down, likely G-League. Not a deep draft — not sure many outside the top 10 are in the NBA in 3 years."
+  "Top of the Draft":"a top 2/3 heavy draft",
+  "Probably G-League":"Not a very deep draft. Idk if anyone outside the top 10 will be in the NBA in 3 years."
 };
 function render(){
   const root=document.getElementById('board');
@@ -276,14 +277,14 @@ function render(){
   root.innerHTML = groups.map(g=>{
     const cards = g.items.map(it=>playerHTML(it.p, it.rank)).join("");
     const d = TIERS[g.tier];
-    const desc = d ? `<span class="desc">${esc(d)}</span>` : `<span class="desc todo">add a tier description</span>`;
+    const desc = d ? `<span class="desc">${esc(d)}</span>` : "";
     return `<div class="tier-group"><div class="tier-frame">${cards}</div><div class="tier-flag"><span class="lead"></span><div class="flag-box"><span class="num">${esc(g.tier)}</span>${desc}</div></div></div>`;
   }).join("");
 }
 render();
 </script>
-<script src="revision-clouds.js?v=2" defer></script>
-<script src="branch-panel.js?v=17" defer></script>
+<script src="revision-clouds.js?v=3" defer></script>
+<script src="branch-panel.js?v=18" defer></script>
 <script>(function(){var y=new Date().getFullYear();var e=document.getElementById("copyline");if(e)e.textContent="© "+(y>2026?("2026–"+y):"2026")+" Guiseppe Garza. All rights reserved.";})();</script>
 </body>
 </html>

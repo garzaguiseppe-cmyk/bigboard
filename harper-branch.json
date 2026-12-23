@@ -1,12 +1,11 @@
 {
   "id": "harper",
   "board": "2025",
-  "title": "DYLAN HARPER — THE DATA BRANCH",
-  "subtitle": "2025 class · #2 · Rutgers",
-  "rareLabel": "RARE AIR — elite freshman scoring AT efficiency",
+  "title": "DYLAN HARPER · THE DATA BRANCH",
+  "subtitle": "2025 class · Rutgers",
   "fingerprint": {
-    "title": "THE JUMBO FRESHMAN SCORER",
-    "text": "Freshman lead guards who scored 19+ a game AND did it efficiently — the short list of top-two picks. Harper set Rutgers' freshman scoring record and finished <b>79% of his shots at the rim</b>. Dots are freshman-year college numbers."
+    "title": "POINTS AND TRUE SHOOTING",
+    "text": "Freshman season"
   },
   "axis": {
     "x": {
@@ -78,8 +77,6 @@
         "TS%"
       ]
     ],
-    "per40": "<b>19.4 a game</b> as a freshman on <b>79% at the rim</b> — Rutgers' freshman scoring record, with the paint touch of a lottery lead guard.",
-    "note": "\"Downhill, ambidextrous, finishes through bodies. Star lead-guard tools.\"",
     "card": {
       "x": 1300,
       "y": 1600,
@@ -118,13 +115,6 @@
           "RPG"
         ]
       ],
-      "became": "#1 overall → <b>All-NBA lead guard</b>. The jumbo-creator blueprint Harper is chasing.",
-      "rel": {
-        "tag": "The blueprint",
-        "text": "big freshman lead guard, #1 pick",
-        "lx": 2026,
-        "ly": 748
-      },
       "card": {
         "x": 2360,
         "y": 470,
@@ -162,13 +152,6 @@
           "APG"
         ]
       ],
-      "became": "#1 overall → <b>All-NBA, Olympic gold</b>. Same freshman scoring, thinner efficiency.",
-      "rel": {
-        "tag": "Scoring ceiling",
-        "text": "same volume, became a superstar",
-        "lx": 1871,
-        "ly": 1186
-      },
       "card": {
         "x": 2380,
         "y": 1120,
@@ -206,14 +189,6 @@
           "FG%"
         ]
       ],
-      "became": "#1 overall → <b>youngest MVP ever</b>. The downhill paint-guard archetype.",
-      "rel": {
-        "tag": "Paint archetype",
-        "text": "downhill freshman lead guard, MVP",
-        "lx": 986,
-        "ly": 998,
-        "align": "right"
-      },
       "card": {
         "x": 150,
         "y": 1040,

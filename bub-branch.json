@@ -1,12 +1,11 @@
 {
   "id": "bub",
   "board": "2024",
-  "title": "BUB CARRINGTON — THE DATA BRANCH",
-  "subtitle": "2024 class · #14 · Pittsburgh",
-  "rareLabel": "RARE AIR — scoring AND running an offence at 18",
+  "title": "BUB CARRINGTON · THE DATA BRANCH",
+  "subtitle": "2024 class · Pittsburgh",
   "fingerprint": {
-    "title": "THE THROWBACK MID-RANGE LEAD GUARD",
-    "text": "A 6'5\" freshman who lived in the <b>mid-range</b> — pull-ups and pace — while also running the offence. He took 2.5× more long twos than short ones and hit ~50% of them. Old-school shot-making in a three-happy era. Dots are freshman-year college numbers."
+    "title": "POINTS AND ASSISTS",
+    "text": "Freshman season, per game"
   },
   "axis": {
     "x": {
@@ -79,8 +78,6 @@
         "3P%"
       ]
     ],
-    "per40": "A throwback <b>mid-range assassin</b> — <b>~50% on long twos</b> — running an offence at 6'5\" as an 18-year-old freshman.",
-    "note": "\"Old-soul game — pull-ups and pace. Rare feel for 18.\"",
     "card": {
       "x": 1300,
       "y": 1600,
@@ -112,20 +109,8 @@
         [
           "3.9",
           "RPG"
-        ],
-        [
-          "mid-range",
-          "GAME",
-          true
         ]
       ],
-      "became": "#9 pick → <b>6× All-Star</b>, the last great mid-range scorer. Bub's spiritual comp.",
-      "rel": {
-        "tag": "The archetype",
-        "text": "the mid-range assassin, same frosh scoring",
-        "lx": 1377,
-        "ly": 1311
-      },
       "card": {
         "x": 2360,
         "y": 470,
@@ -164,13 +149,6 @@
           "RPG"
         ]
       ],
-      "became": "#7 pick → <b>Most Improved, 20-a-game scorer</b>. Pace-and-pull-up lead guard.",
-      "rel": {
-        "tag": "The riser",
-        "text": "scoring lead guard who kept climbing",
-        "lx": 1634,
-        "ly": 661
-      },
       "card": {
         "x": 2380,
         "y": 1120,
@@ -208,14 +186,6 @@
           "3P%"
         ]
       ],
-      "became": "#1 overall → <b>All-NBA lead guard</b>. The jumbo-guard creation ceiling.",
-      "rel": {
-        "tag": "The ceiling",
-        "text": "big lead guard, All-NBA",
-        "lx": 1868,
-        "ly": 811,
-        "align": "right"
-      },
       "card": {
         "x": 150,
         "y": 1040,

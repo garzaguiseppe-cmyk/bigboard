@@ -1,17 +1,16 @@
 {
   "id": "eason",
   "board": "2022",
-  "title": "TARI EASON — THE DATA BRANCH",
-  "subtitle": "2022 class · #12 · LSU",
-  "rareLabel": "RARE AIR — high steals AND high blocks",
+  "title": "TARI EASON · THE DATA BRANCH",
+  "subtitle": "2022 class · LSU",
   "arrow": {
-    "text": "Look at his per minute!",
+    "text": "Eason per 40 min",
     "dx": -330,
     "dy": -30
   },
   "fingerprint": {
-    "title": "THE DEFENDER FINGERPRINT",
-    "text": "Do-everything forwards who steal AND block at a rare rate — all carrying Eason's question: can the offence catch up? Dots are draft-year college numbers. Hit <b>Per 40</b> to see who really dominates per minute."
+    "title": "STEALS AND BLOCKS",
+    "text": "Final college season"
   },
   "axis": {
     "x": {
@@ -110,8 +109,6 @@
         "TS%"
       ]
     ],
-    "per40": "The catch: just <b>24.4 min/g</b> off the bench (SEC 6th Man of the Year). Hit <b>Per 40</b> and watch him leap into the rare-air corner — <b>3.1 steals + 1.8 blocks</b>, right up with Covington.",
-    "note": "\"Freak defender — the question is whether he can be good enough on offence.\"",
     "card": {
       "x": 1330,
       "y": 1600,
@@ -152,13 +149,6 @@
           "career 3P"
         ]
       ],
-      "became": "Led the NBA in steals (2018) &amp; made <b>All-Defensive First Team</b>. The prototype 3&amp;D wing — exactly the shooting leap Eason needs.",
-      "rel": {
-        "tag": "Closest match",
-        "text": "dual steal + block freak, became All-Defense 3&amp;D",
-        "lx": 1720,
-        "ly": 900
-      },
       "card": {
         "x": 2360,
         "y": 470,
@@ -197,13 +187,6 @@
           "3P%"
         ]
       ],
-      "became": "Big East POY → <b>12-year NBA starter</b>, 3&amp;D forward, started in two Finals (2020, 2021). The dependable floor.",
-      "rel": {
-        "tag": "The floor",
-        "text": "steals-heavy motor forward, 12-yr 3&amp;D starter",
-        "lx": 1840,
-        "ly": 1120
-      },
       "card": {
         "x": 2380,
         "y": 1120,
@@ -243,14 +226,6 @@
           true
         ]
       ],
-      "became": "Consensus National POY → <b>4× champion, DPOY, 4× All-Star</b>. Fewer college steals, but the do-everything brain. The dream ceiling.",
-      "rel": {
-        "tag": "The ceiling",
-        "text": "do-everything POY, defensive superstar &amp; hub",
-        "lx": 1360,
-        "ly": 1120,
-        "align": "right"
-      },
       "card": {
         "x": 150,
         "y": 1060,

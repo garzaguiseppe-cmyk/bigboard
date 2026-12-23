@@ -48,10 +48,11 @@
     const y = -66;
     const endX = x - 13, endY = y + 12;
     const inset = 2;
-    const cloud = cloudShape(width-2*inset, height-2*inset, radius, endX-50-inset);
+    const cloud = cloudShape(width-2*inset, height-2*inset, radius, endX-43-inset);
     const startX = cloud.crestX + inset, startY = cloud.crestY + inset;
-    // Rise vertically out of the scallop, then sweep into the triangle's left corner.
-    const leader = `M${startX} ${startY} C${startX} ${startY-30} ${endX-14} ${endY+19} ${endX} ${endY}`;
+    // Rise from the crest, then run at 30 degrees to the triangle's left corner.
+    const elbowY = endY + (endX - startX) * Math.tan(Math.PI / 6);
+    const leader = `M${startX} ${startY} V${elbowY} L${endX} ${endY}`;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'revcloud');
     svg.setAttribute('aria-hidden', 'true');
@@ -62,7 +63,7 @@
     svg.innerHTML = `
       <g fill="none" stroke="#d0021b" stroke-opacity=".8" stroke-linejoin="round">
         <path d="${cloud.outline}" transform="translate(${inset},${inset})" stroke-width="1.6"/>
-        <path d="${leader}" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="${leader}" stroke-width="1.3" stroke-linejoin="miter"/>
         <path d="M${x} ${y-12}l-13 24h26Z" stroke-width="1.4"/>
       </g>
       <text x="${x}" y="${y+8}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"
