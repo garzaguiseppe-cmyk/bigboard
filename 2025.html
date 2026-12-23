@@ -126,17 +126,20 @@
   .clip .cap .empty{color:var(--faint)}
   .backhome{display:inline-block;margin:34px 0 0;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
   footer.site{border-top:1px solid var(--line);margin-top:20px;padding:24px 0 60px;text-align:center;
-    color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    color:var(--muted);font-size:12px;text-wrap:balance;font-family:var(--sans);letter-spacing:.06em;text-transform:uppercase}
   @media (max-width:560px){ .clips{grid-template-columns:1fr} }
   .databranch{display:block;position:relative;margin:14px 0 8px;border:2px solid #d0021b;border-radius:12px;padding:13px 16px;background:#fff;text-decoration:none;color:var(--ink);max-width:60ch;transition:background .15s,box-shadow .15s}
   .databranch:hover{background:#fff5f5;box-shadow:0 3px 14px rgba(208,2,27,.12)}
   .databranch .db-k{display:block;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#d0021b}
   .databranch .db-t{display:block;font-size:13.5px;color:#333;margin:5px 0 8px;line-height:1.4}
   .databranch .db-go{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.04em}
+  #copyline{display:block;margin-bottom:3px}
+  .foot-legal a,.foot-legal button{white-space:nowrap}
   .foot-legal{text-transform:none;letter-spacing:0;margin-top:9px;line-height:1.8;font-size:11.5px}.foot-legal a{border-bottom:1px solid #cfcfcf}
-  .provenance{display:grid;grid-template-columns:max-content max-content;gap:2px 20px;
+  .provenance{display:grid;grid-template-columns:max-content max-content;gap:3px 18px;
     margin:14px 0 0;font:12px/1.45 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
-  .provenance dd{margin:0;color:#444}
+  .provenance dt{font-weight:700;color:#333}
+  .provenance dd{margin:0;color:#555}
 </style>
 <script defer src="consent.js?v=1"></script>
 </head>
@@ -167,7 +170,8 @@
   </main>
   <footer class="site"><div class="wrap">
     <div>Guiseppe Drafts</div>
-    <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span> &nbsp;·&nbsp; <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
+    <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span>
+      <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
   </div></footer>
 
 <script>

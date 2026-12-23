@@ -69,7 +69,7 @@
   .nav a{margin:0 10px}
   h1.title{font-family:var(--mono);font-weight:700;line-height:.98;letter-spacing:.01em;
     text-transform:uppercase;font-size:clamp(38px,8vw,74px);margin:30px 0 4px;text-align:left}
-  .subtitle{max-width:60ch;margin:12px 0 0;font:15px/1.45 var(--sans);color:var(--ink);text-wrap:pretty}
+  .subtitle{max-width:60ch;margin:12px 0 0;font:italic 16px/1.45 var(--sans);color:var(--ink);text-wrap:pretty}
 
   .tier-group{display:flex;align-items:center;gap:0;margin:52px 0}
   .tier-frame{flex:1 1 auto;min-width:0;border:3px solid var(--rule);border-radius:20px;padding:10px 24px 6px}
@@ -113,14 +113,14 @@
   .clip.empty .frame .play{width:44px;height:44px;border-radius:50%;border:2px solid #c7c7c7;position:relative}
   .clip.empty .frame .play::after{content:"";position:absolute;left:17px;top:13px;border-style:solid;
     border-width:8px 0 8px 13px;border-color:transparent transparent transparent #c7c7c7}
-  .clip .cap{padding:8px 2px 0;font-size:13px;color:#333;display:flex;gap:7px;align-items:center;min-height:26px}
-  .clip .cap .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:0 0 auto}
+  .clip .cap{padding:8px 2px 0;font-size:13px;color:#333;display:flex;gap:7px;align-items:flex-start;min-height:26px;text-wrap:balance}
+  .clip .cap .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:0 0 auto;margin-top:calc(.75em - 3.5px)}
   .clip .cap .empty{color:var(--faint)}
 
   .backhome{display:inline-block;margin:34px 0 0;font-family:var(--mono);font-size:13px;text-transform:uppercase;
     letter-spacing:.1em;color:var(--muted)}
   footer.site{border-top:1px solid var(--line);margin-top:20px;padding:24px 0 60px;text-align:center;
-    color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    color:var(--muted);font-size:12px;text-wrap:balance;font-family:var(--sans);letter-spacing:.06em;text-transform:uppercase}
   @media (max-width:560px){ .clips{grid-template-columns:1fr} }
   main.wrap{position:relative}
   .revtable{position:absolute;top:8px;right:0;width:248px;background:var(--paper);border:2px solid var(--ink);border-radius:9px;overflow:hidden;z-index:6;font-family:var(--sans)}
@@ -140,10 +140,13 @@
   .player > [data-rev]{position:relative;margin-top:100px}
   .tier-frame .player:last-child .databranch[data-rev]{margin-bottom:18px}
   .revcloud{position:absolute;pointer-events:none;overflow:visible;z-index:3}
+  #copyline{display:block;margin-bottom:3px}
+  .foot-legal a,.foot-legal button{white-space:nowrap}
   .foot-legal{text-transform:none;letter-spacing:0;margin-top:9px;line-height:1.8;font-size:11.5px}.foot-legal a{border-bottom:1px solid #cfcfcf}
-  .provenance{display:grid;grid-template-columns:max-content max-content;gap:2px 20px;
+  .provenance{display:grid;grid-template-columns:max-content max-content;gap:3px 18px;
     margin:14px 0 0;font:12px/1.45 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
-  .provenance dd{margin:0;color:#444}
+  .provenance dt{font-weight:700;color:#333}
+  .provenance dd{margin:0;color:#555}
 </style>
 <script defer src="consent.js?v=1"></script>
 </head>
@@ -172,7 +175,8 @@
 
   <footer class="site"><div class="wrap">
     <div>Guiseppe Drafts</div>
-    <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span> &nbsp;·&nbsp; <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
+    <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span>
+      <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
   </div></footer>
 
 <script>
@@ -182,10 +186,10 @@
 
 const PLAYERS = [
   { tier:"Tier 1", name:"Stephon Castle", comp:"Josh Hart", photo:"castle.png",
-    note:"Highlight: Jimmy Butler-esque moves in the paint.",
+    note:"",
     clips:[
-      {label:"vs Xavier", url:"castle-white.mp4"},
-      {label:"vs Gonzaga", url:"castle-black.mp4"},
+      {label:"Highlight: Jimmy Butler-esque moves in the paint vs Xavier", url:"castle-white.mp4"},
+      {label:"Highlight: Jimmy Butler-esque moves in the paint vs Gonzaga", url:"castle-black.mp4"},
       {label:"Highlight: Hustle", url:"castle-hustle.mp4"},
       {label:"Downside: His shot", type:"down", url:"castle-downside.mp4"}
     ]},
@@ -283,19 +287,21 @@ World class middy.`, branch:"bub", branchText:"Points and assists per game", bra
 
 const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function embed(url){
+function embed(url,label){
   const u=(url||"").trim(); if(!u) return null; let m;
   if((m=u.match(/youtu\.be\/([\w-]+)/))||(m=u.match(/youtube\.com\/watch\?v=([\w-]+)/))||(m=u.match(/youtube\.com\/embed\/([\w-]+)/)))
     return `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
   if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))
     return `<iframe src="https://player.vimeo.com/video/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
-  if(/\.mp4($|\?)/i.test(u)) return `<video src="${esc(u)}" controls preload="metadata"></video>`;
+  if(/\.mp4($|\?)/i.test(u)) return `<video src="${esc(u)}" aria-label="${esc(label)}" controls preload="metadata"></video>`;
   return `<iframe src="${esc(u)}" allowfullscreen loading="lazy"></iframe>`;
 }
 function clipHTML(c){
-  const frame = embed(c.url);
+  const frame = embed(c.url,c.label);
+  const caption = esc(c.label).replace(/^(Highlight:|Downside:)/,'<strong>$1</strong>')
+    .replace(/\bvs (\S+)$/,'<span style="white-space:nowrap">vs $1</span>');
   const cap = `<div class="cap ${c.type==='down'?'down':''}"><span class="dot"></span>${
-      c.label ? esc(c.label) : '<span class="empty">add a caption</span>'}</div>`;
+      c.label ? `<span>${caption}</span>` : '<span class="empty">add a caption</span>'}</div>`;
   if(frame) return `<div class="clip"><div class="frame">${frame}</div>${cap}</div>`;
   return `<div class="clip empty"><div class="frame"><span class="play"></span></div>${cap}</div>`;
 }

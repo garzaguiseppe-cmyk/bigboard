@@ -35,14 +35,8 @@
 </script>
 
 <style>
-  @font-face{
-    font-family:'Base Mono';
-    src:url('base-mono.otf') format('opentype');
-    font-weight:400 900; font-style:normal; font-display:swap;
-  }
   :root{
     --ink:#0a0a0a; --paper:#ffffff; --muted:#666; --faint:#9a9a9a; --line:#e6e6e6;
-    --mono:'Base Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
     --sans:Arial, Helvetica, 'Liberation Sans', sans-serif;
   }
   *{box-sizing:border-box}
@@ -70,7 +64,7 @@
   .tile .label{position:absolute;left:26px;bottom:22px;color:#fff;transform:translateY(10px);opacity:0;
     transition:transform .35s ease, opacity .35s ease;
     font-weight:700;font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-.01em}
-  .tile .go{position:absolute;right:26px;bottom:26px;color:#fff;font-family:var(--mono);font-size:13px;
+  .tile .go{position:absolute;right:26px;bottom:26px;color:#fff;font-family:var(--sans);font-size:13px;
     letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateX(-8px);transition:.35s ease}
 
   .tile:is(:hover,:focus-visible) img{transform:scale(1.03);filter:grayscale(0) brightness(1)}
@@ -79,7 +73,7 @@
   .tile:is(:hover,:focus-visible) .go{opacity:.95;transform:none}
 
   footer.site{border-top:1px solid var(--line);padding:22px 0 60px;text-align:center;
-    color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    color:var(--muted);font-size:12px;text-wrap:balance;font-family:var(--sans);letter-spacing:.06em;text-transform:uppercase}
   .plannote{max-width:960px;margin:6px auto 0;padding:0 22px;text-align:center;
     font-family:var(--sans);font-size:13.5px;letter-spacing:.01em;color:var(--muted)}
   .plannote .rev,.plannote .nb{font-weight:700;text-decoration:underline;text-underline-offset:2px}
@@ -96,11 +90,13 @@
   }
   @media (hover:none), (pointer:coarse), (max-width:600px){
     .tile .label{left:0;bottom:0;opacity:1;transform:none;background:var(--ink);
-      padding:5px 10px;font:700 15px/1.5 var(--mono);letter-spacing:.04em}
+      padding:5px 10px;font:700 15px/1.5 var(--sans);letter-spacing:.01em}
     .tile .go{display:none}
   }
+  #copyline{display:block;margin-bottom:3px}
+  .foot-legal a,.foot-legal button{white-space:nowrap}
   .foot-legal{text-transform:none;letter-spacing:0;margin-top:9px;line-height:1.8;font-size:11.5px}.foot-legal a{border-bottom:1px solid #cfcfcf}
-  .tile .ph .ph-t{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.06em;color:#8a8a8a;text-transform:uppercase}
+  .tile .ph .ph-t{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.06em;color:#8a8a8a;text-transform:uppercase}
 </style>
 <script defer src="consent.js?v=1"></script>
 </head>
@@ -171,8 +167,9 @@
   </main>
 
   <footer class="site"><div class="wrap">
-    <div>Guiseppe Drafts — Collection of my Big Boards through the years</div>
-    <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span> &nbsp;·&nbsp; <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
+    <div>Guiseppe Drafts - Collection of my Big Boards through the years</div>
+    <div class="foot-legal"><span id="copyline">© 2026 Guiseppe Garza. All rights reserved.</span>
+      <a href="/terms">Terms of Use</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <button type="button" data-analytics-prefs style="background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;border-bottom:1px solid #cfcfcf">Analytics preferences</button></div>
   </div></footer>
 <script>(function(){var y=new Date().getFullYear();var e=document.getElementById("copyline");if(e)e.textContent="© "+(y>2026?("2026–"+y):"2026")+" Guiseppe Garza. All rights reserved.";})();</script>
 </body>
