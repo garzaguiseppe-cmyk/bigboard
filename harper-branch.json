@@ -5,21 +5,23 @@
   "subtitle": "2025 class · Rutgers",
   "fingerprint": {
     "title": "POINTS AND TRUE SHOOTING",
-    "text": "Freshman season"
+    "text": "Freshman seasons · Finish % covers tagged layups, dunks and tips."
   },
   "axis": {
     "x": {
       "stat": "pts",
       "short": "pts",
       "label": "POINTS / GAME",
-      "min": 13,
-      "max": 22,
+      "min": 15,
+      "max": 20.5,
       "p0": 900,
       "p1": 2300,
       "ticks": [
-        14,
+        15,
         16,
+        17,
         18,
+        19,
         20
       ],
       "rare": 18.0
@@ -28,14 +30,16 @@
       "stat": "ts",
       "short": "ts%",
       "label": "TRUE SHOOTING %",
-      "min": 46,
-      "max": 62,
+      "min": 50,
+      "max": 61.5,
       "p0": 1500,
       "p1": 500,
       "ticks": [
-        48,
+        50,
         52,
+        54,
         56,
+        58,
         60
       ],
       "rare": 55.0
@@ -46,13 +50,18 @@
     "name": "Dylan Harper",
     "meta": "Rutgers · Freshman · 2024-25  |  Drafted #2, 2025 (San Antonio)",
     "pts": 19.4,
-    "ts": 57.0,
+    "ts": 59.4,
     "hero": true,
     "photo": "harper2.jpg",
     "stats": [
       [
         "19.4",
         "PPG",
+        true
+      ],
+      [
+        "59.4",
+        "TS%",
         true
       ],
       [
@@ -64,138 +73,147 @@
         "RPG"
       ],
       [
-        "48.4",
-        "FG%"
+        "33.3",
+        "3P%"
       ],
       [
-        "79",
-        "RIM%",
-        true
-      ],
-      [
-        "~57",
-        "TS%"
+        "69.5",
+        "Finish %"
       ]
     ],
     "card": {
-      "x": 1616,
-      "y": -190,
+      "x": 1738,
+      "y": -128,
       "w": 560,
       "h": 360
     }
   },
   "comps": [
     {
-      "key": "cade",
-      "name": "Cade Cunningham",
-      "meta": "Oklahoma State · Freshman · 2020-21  |  Drafted #1, 2021",
-      "pts": 20.1,
-      "ts": 57.0,
+      "key": "bridges",
+      "name": "Miles Bridges",
+      "meta": "Michigan State · Freshman · 2016-17  |  Drafted #12, 2018<br>Photo by <a href=\"https://commons.wikimedia.org/wiki/File:Miles_Bridges.jpg\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">Alexander Jonesi</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">CC BY-SA 2.0</a>",
+      "photo": "bridges-msu.jpg",
+      "card": {
+        "x": 230,
+        "y": 140,
+        "w": 430,
+        "h": 420
+      },
+      "pts": 16.9,
+      "ts": 58.5,
       "stats": [
         [
-          "20.1",
+          "16.9",
           "PPG",
           true
         ],
         [
-          "3.5",
-          "APG"
-        ],
-        [
-          "~57",
+          "58.5",
           "TS%",
           true
         ],
         [
-          "40",
+          "2.1",
+          "APG"
+        ],
+        [
+          "8.3",
+          "RPG"
+        ],
+        [
+          "38.9",
           "3P%"
         ],
         [
-          "6.2",
-          "RPG"
+          "67.6",
+          "Finish %"
         ]
-      ],
-      "card": {
-        "x": 2360,
-        "y": 470,
-        "w": 430,
-        "h": 300
-      },
-      "photo": "cade.jpg"
+      ]
     },
     {
-      "key": "ant",
-      "name": "Anthony Edwards",
-      "meta": "Georgia · Freshman · 2019-20  |  Drafted #1, 2020",
-      "pts": 19.1,
-      "ts": 50.0,
+      "key": "collier",
+      "name": "Isaiah Collier",
+      "meta": "USC · Freshman · 2023-24  |  Drafted #29, 2024",
+      "photo": "collier.jpg",
+      "card": {
+        "x": 230,
+        "y": 1110,
+        "w": 430,
+        "h": 420
+      },
+      "pts": 16.3,
+      "ts": 57.5,
       "stats": [
         [
-          "19.1",
+          "16.3",
           "PPG",
           true
         ],
         [
-          "5.2",
-          "RPG"
-        ],
-        [
-          "~50",
-          "TS%"
-        ],
-        [
-          "29",
-          "3P%"
-        ],
-        [
-          "2.8",
-          "APG"
-        ]
-      ],
-      "card": {
-        "x": 2380,
-        "y": 1120,
-        "w": 430,
-        "h": 300
-      },
-      "photo": "ant.jpg"
-    },
-    {
-      "key": "rose",
-      "name": "Derrick Rose",
-      "meta": "Memphis · Freshman · 2007-08  |  Drafted #1, 2008",
-      "pts": 14.9,
-      "ts": 53.0,
-      "stats": [
-        [
-          "14.9",
-          "PPG"
-        ],
-        [
-          "4.7",
-          "APG",
+          "57.5",
+          "TS%",
           true
         ],
         [
-          "4.5",
+          "4.3",
+          "APG"
+        ],
+        [
+          "2.9",
           "RPG"
         ],
         [
-          "~53",
-          "TS%"
+          "33.8",
+          "3P%"
         ],
         [
-          "48",
-          "FG%"
+          "61.7",
+          "Finish %"
         ]
-      ],
+      ]
+    },
+    {
+      "key": "evans",
+      "name": "Tyreke Evans",
+      "meta": "Memphis · Freshman · 2008-09  |  Drafted #4, 2009<br>Photo by <a href=\"https://commons.wikimedia.org/wiki/File:2008-09_Memphis_at_Houston_men%27s_basketball.jpg\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">Brian Reading</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">CC BY-SA 3.0</a> · Cropped view",
+      "photo": "evans-memphis.jpg",
       "card": {
-        "x": 150,
-        "y": 1040,
+        "x": 2380,
+        "y": 1020,
         "w": 430,
-        "h": 320
+        "h": 420
       },
-      "photo": "rose.jpg"
+      "pts": 17.1,
+      "ts": 53.5,
+      "stats": [
+        [
+          "17.1",
+          "PPG",
+          true
+        ],
+        [
+          "53.5",
+          "TS%",
+          true
+        ],
+        [
+          "3.9",
+          "APG"
+        ],
+        [
+          "5.4",
+          "RPG"
+        ],
+        [
+          "27.4",
+          "3P%"
+        ],
+        [
+          "67.7",
+          "Finish %"
+        ]
+      ]
     }
   ]
 }

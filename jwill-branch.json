@@ -5,22 +5,22 @@
   "subtitle": "2022 class · Santa Clara (WCC)",
   "fingerprint": {
     "title": "POINTS AND TRUE SHOOTING",
-    "text": "Final college season before the draft"
+    "text": "Williams as a junior · Barton, Alexander-Walker and Fredette as sophomores"
   },
   "axis": {
     "x": {
       "stat": "pts",
       "short": "pts",
       "label": "POINTS / GAME",
-      "min": 14,
-      "max": 22,
+      "min": 15.4,
+      "max": 19.2,
       "p0": 900,
       "p1": 2300,
       "ticks": [
-        14,
         16,
+        17,
         18,
-        20
+        19
       ],
       "rare": 16.0
     },
@@ -28,14 +28,17 @@
       "stat": "ts",
       "short": "ts%",
       "label": "TRUE SHOOTING %",
-      "min": 48,
-      "max": 66,
+      "min": 56,
+      "max": 62.5,
       "p0": 1500,
       "p1": 500,
       "ticks": [
-        50,
-        54,
+        56,
+        57,
         58,
+        59,
+        60,
+        61,
         62
       ],
       "rare": 57.0
@@ -46,27 +49,27 @@
     "name": "Jalen Williams",
     "meta": "Santa Clara · Junior · 2021-22  |  Drafted #12, 2022 (Oklahoma City)",
     "pts": 18.0,
-    "ts": 60.1,
+    "ts": 60.7,
     "hero": true,
     "photo": "jwilliams.jpg",
     "stats": [
       [
         "18.0",
-        "PPG"
+        "PPG",
+        true
+      ],
+      [
+        "60.7",
+        "TS%",
+        true
       ],
       [
         "4.2",
-        "APG",
-        true
+        "APG"
       ],
       [
         "4.4",
         "RPG"
-      ],
-      [
-        "60",
-        "TS%",
-        true
       ],
       [
         "39.6",
@@ -79,124 +82,126 @@
       ]
     ],
     "card": {
-      "x": 2380,
-      "y": 1120,
+      "x": 2370,
+      "y": 380,
       "w": 560,
       "h": 360
     }
   },
   "comps": [
     {
-      "key": "bane",
-      "name": "Desmond Bane",
-      "meta": "TCU · Senior · 2019-20  |  Drafted #30, 2020",
-      "pts": 16.6,
-      "ts": 63.0,
+      "key": "barton",
+      "name": "Will Barton",
+      "meta": "Memphis · Sophomore · 2011-12  |  Drafted #40, 2012<br>Photo by <a href=\"https://commons.wikimedia.org/wiki/File:Will_Barton_(cropped).jpg\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">All-Pro Reels</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">CC BY-SA 2.0</a> · Denver · Crop by Sportzeditz",
+      "photo": "barton.jpg",
+      "card": {
+        "x": 2370,
+        "y": 1110,
+        "w": 430,
+        "h": 420
+      },
+      "pts": 18.0,
+      "ts": 59.4,
       "stats": [
         [
-          "16.6",
-          "PPG"
-        ],
-        [
-          "3.9",
-          "APG",
+          "18.0",
+          "PPG",
           true
         ],
         [
-          "44",
-          "3P%",
+          "59.4",
+          "TS%",
           true
         ],
         [
-          "45",
-          "FG%"
+          "2.9",
+          "APG"
         ],
         [
-          "6.4",
+          "8.0",
           "RPG"
+        ],
+        [
+          "34.6",
+          "3P%"
         ]
-      ],
-      "card": {
-        "x": 2360,
-        "y": 470,
-        "w": 430,
-        "h": 300
-      },
-      "photo": "bane.jpg"
+      ]
     },
     {
-      "key": "pgeorge",
-      "name": "Paul George",
-      "meta": "Fresno State · Sophomore · 2009-10  |  Drafted #10, 2010",
-      "pts": 16.8,
-      "ts": 55.0,
+      "key": "naw",
+      "name": "Nickeil Alexander-Walker",
+      "meta": "Virginia Tech · Sophomore · 2018-19  |  Drafted #17, 2019<br>Photo by <a href=\"https://commons.wikimedia.org/wiki/File:Nickeil_Alexander-Walker.jpg\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">SneakinDeacon</a> · <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">CC BY-SA 2.0</a> · Crop by Runningibis",
+      "photo": "naw-vt.jpg",
+      "card": {
+        "x": 230,
+        "y": 1060,
+        "w": 430,
+        "h": 420
+      },
+      "pts": 16.2,
+      "ts": 59.2,
       "stats": [
         [
-          "16.8",
-          "PPG"
+          "16.2",
+          "PPG",
+          true
         ],
         [
-          "7.2",
+          "59.2",
+          "TS%",
+          true
+        ],
+        [
+          "4.0",
+          "APG"
+        ],
+        [
+          "4.1",
           "RPG"
         ],
         [
-          "2.2",
-          "STL",
+          "37.4",
+          "3P%"
+        ]
+      ]
+    },
+    {
+      "key": "fredette",
+      "name": "Jimmer Fredette",
+      "meta": "BYU · Sophomore · 2008-09  |  Drafted #10, 2011<br>Photo by <a href=\"https://commons.wikimedia.org/wiki/File:Jimmer-byu-wyo-3-5-2011.jpg\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">Lelavr</a> · <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:inherit\">CC BY-SA 3.0</a> · Cropped view",
+      "photo": "fredette-byu.jpg",
+      "card": {
+        "x": 230,
+        "y": 370,
+        "w": 430,
+        "h": 420
+      },
+      "pts": 16.3,
+      "ts": 60.8,
+      "stats": [
+        [
+          "16.3",
+          "PPG",
           true
+        ],
+        [
+          "60.8",
+          "TS%",
+          true
+        ],
+        [
+          "4.1",
+          "APG"
         ],
         [
           "3.0",
-          "APG"
+          "RPG"
         ],
         [
-          "35",
+          "38.8",
           "3P%"
         ]
-      ],
-      "card": {
-        "x": 1300,
-        "y": 1600,
-        "w": 430,
-        "h": 300
-      },
-      "photo": "pgeorge.jpg"
-    },
-    {
-      "key": "kawhi",
-      "name": "Kawhi Leonard",
-      "meta": "San Diego State · Sophomore · 2010-11  |  Drafted #15, 2011",
-      "pts": 15.5,
-      "ts": 53.0,
-      "stats": [
-        [
-          "15.5",
-          "PPG"
-        ],
-        [
-          "10.6",
-          "RPG",
-          true
-        ],
-        [
-          "1.4",
-          "STL"
-        ],
-        [
-          "44",
-          "FG%"
-        ],
-        [
-          "2.6",
-          "APG"
-        ]
-      ],
-      "card": {
-        "x": 150,
-        "y": 1040,
-        "w": 430,
-        "h": 320
-      },
-      "photo": "kawhi.jpg"
+      ]
     }
   ]
 }

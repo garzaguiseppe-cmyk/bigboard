@@ -154,6 +154,13 @@
     margin:14px 0 0;font:12px/1.45 var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
   .provenance dt{font-weight:700;color:#333}
   .provenance dd{margin:0;color:#555}
+  /* Keep the three portrait photos at comparable heights on Williams's branch. */
+  .cv-card:is([data-focus="fredette"],[data-focus="naw"],[data-focus="barton"]) .cv-photo img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+  .cv-card[data-focus="naw"] .cv-photo img { object-position: 50% 5%; }
 </style>
 <script defer src="consent.js?v=1"></script>
 </head>
