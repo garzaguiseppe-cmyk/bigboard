@@ -179,12 +179,15 @@
      '#cv-cv{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}',
      '#cv-vp img{-webkit-user-drag:none;user-drag:none}',
      '#cv-vp a,#cv-vp button,#cv-vp [data-cv]{cursor:pointer}',
-     '#cv-cv .wrap{width:1060px;max-width:none;margin:0 0 0 26px}',
+     '#cv-cv .wrap{width:clamp(768px,100vw - 52px,1060px);max-width:none;margin:0 0 0 26px}',
+     '#cv-cv .cv-key{float:right;display:flex;flex-direction:column;align-items:flex-end;gap:12px;padding:4px 0 8px;margin-left:16px}',
+     '#cv-cv .cv-key .revtable{position:static;max-width:262px;margin:0}',
+     '#cv-cv .provenance{clear:right}',
      '.cv-branch{position:absolute;font-family:Arial,Helvetica,sans-serif}',
      '.cv-tools{position:fixed;top:14px;right:14px;z-index:60;display:none;align-items:center;gap:6px;background:rgba(255,255,255,.96);border:1.5px solid #0a0a0a;border-radius:10px;padding:7px 9px;box-shadow:0 4px 16px rgba(0,0,0,.14)}',
      '.cv-tools.on{display:flex}',
      '.cv-tools .tl{font-family:ui-monospace,Consolas,monospace;font-size:11px;font-weight:700;margin:0 4px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-     '.cv-navtop{position:absolute;width:300px;border:2px solid #0a0a0a;border-radius:9px;overflow:hidden;background:#fff;font-family:Arial,sans-serif;z-index:6}',
+     '.cv-navtop{width:280px;border:2px solid #0a0a0a;border-radius:9px;overflow:hidden;background:#fff;font-family:Arial,sans-serif;z-index:6}',
      '.cv-navtop .h{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-bottom:1.5px solid #0a0a0a}',
      '.cv-navtop .bd{padding:8px 10px;font-size:11.5px;line-height:1.75;color:#333}',
      '.cv-navtop .bd b{font-family:ui-monospace,Consolas,monospace}',
@@ -282,12 +285,17 @@
     function addTopNav(){ var rt=cv.querySelector('.revtable');
       var box=D.createElement('div'); box.className='cv-navtop';
       box.innerHTML='<div class="h">Navigation</div><div class="bd">'+HAND+' <b>drag</b> to pan &middot; <b>scroll</b> &darr; the page &middot; <b>&#8984;/Ctrl + scroll</b> to zoom</div>';
-      cv.appendChild(box);
-      if(rt && window.innerWidth>980){ var r=rt.getBoundingClientRect(), v=vp.getBoundingClientRect(); box.style.width='280px'; box.style.left=(r.right-v.left-280)+'px'; box.style.top=(r.bottom-v.top+12)+'px'; }
-      else { box.style.left='26px'; box.style.top='150px'; box.style.width='300px'; }
-      navTopBottom=box.getBoundingClientRect().bottom; }
+      // Keep the instructions directly below the revisions, even in a narrow window.
+      var key=D.createElement('div'); key.className='cv-key';
+      var main=cv.querySelector('main.wrap');
+      main.prepend(key);
+      if(rt) key.appendChild(rt);
+      key.appendChild(box);
+      function measureKey(){ var r=rectOf(box); navTopBottom=r.y+r.h; }
+      measureKey();
+      window.addEventListener('resize',measureKey);
+    }
+    addTopNav();
     apply();
-    function boot(){ addTopNav(); apply(); }
-    if(D.readyState!=='loading') setTimeout(boot,120); else D.addEventListener('DOMContentLoaded',function(){setTimeout(boot,120);});
   }
 })();

@@ -27,7 +27,7 @@
  "copyrightNotice": "© 2026 Guiseppe Garza. All rights reserved.",
  "dateCreated": "2023-05-31T13:17:00+12:00",
  "datePublished": "2026-07-18",
- "dateModified": "2026-07-18",
+ "dateModified": "2026-12-23",
  "version": "1.0",
  "inLanguage": "en",
  "creativeWorkStatus": "Published",
@@ -53,7 +53,7 @@
   }
   :root{
     --ink:#0a0a0a; --paper:#ffffff; --muted:#666; --faint:#9a9a9a;
-    --line:#e6e6e6; --rule:#0a0a0a; --accent:#e8552b;
+    --line:#e6e6e6; --rule:#0a0a0a;
     --mono:'Base Mono', ui-monospace, 'Cascadia Mono', 'Roboto Mono', Consolas, monospace;
     --sans:Arial, Helvetica, 'Liberation Sans', sans-serif;
   }
@@ -80,6 +80,9 @@
   .revtable td.n{color:#d0021b;font-weight:700;width:30px;border-right:1px solid var(--line);text-align:center}
   .revtable td.d{width:58px;color:var(--muted);white-space:nowrap;border-left:1px solid var(--line)}
   .rev{color:#d0021b}
+  /* Leave room above the cloud for its revision triangle and leader. */
+  .player > [data-rev]{position:relative;margin-top:62px}
+  .tier-frame .player:last-child .databranch[data-rev]{margin-bottom:18px}
   .revcloud{position:absolute;pointer-events:none;overflow:visible;z-index:3}
   .revdelta{position:absolute;font-family:var(--sans);font-weight:700;font-size:13px;color:#d0021b;z-index:4;pointer-events:none;line-height:1}
   @media (max-width:880px){ .revtable{position:static;width:auto;right:auto;margin:0 0 18px} }
@@ -112,7 +115,7 @@
 
   .name{font-family:var(--sans);font-weight:700;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;
     margin:16px 0 6px;line-height:1.1}
-  .name .num{font-family:var(--mono);color:var(--accent)}
+  .name .num{font-family:var(--mono)}
   .name .todo{color:var(--faint)}
   .comp{font-family:var(--sans);font-size:15px;color:var(--ink);margin:0 0 4px}
   .comp .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px}
@@ -128,7 +131,7 @@
   .clip.empty .frame .play::after{content:"";position:absolute;left:17px;top:13px;border-style:solid;
     border-width:8px 0 8px 13px;border-color:transparent transparent transparent #c7c7c7}
   .clip .cap{padding:8px 2px 0;font-size:13px;color:#333;display:flex;gap:7px;align-items:center;min-height:26px}
-  .clip .cap .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .clip .cap .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:0 0 auto}
   .clip .cap.down .dot{background:#d33}
   .clip .cap .empty{color:var(--faint)}
 
@@ -169,8 +172,8 @@
     </aside>
     <h1 class="title">2023 NBA<br>Draft<br>Big Board</h1>
     <div class="subtitle"><b>G's Big Board</b> &nbsp;·&nbsp; 2023 class &nbsp;·&nbsp; the Wembanyama year</div>
-    <!-- Original board created: 2023-05-31T13:17:00+12:00 (NZST). Web edition: published 2026-07-18, last updated 2026-07-18, version 1.0. -->
-    <div class="provenance">Guiseppe Garza &nbsp;·&nbsp; Original board created 31 May 2023 &nbsp;·&nbsp; Web edition published 18 July 2026 &nbsp;·&nbsp; Last updated 18 July 2026 &nbsp;·&nbsp; Web v1.0 &nbsp;·&nbsp; <span class="pc">Original analysis © Guiseppe Garza</span></div>
+    <!-- Original board created: 2023-05-31T13:17:00+12:00 (NZST). Web edition: published 2026-07-18, last updated 2026-12-23, version 1.0. -->
+    <div class="provenance">Guiseppe Garza &nbsp;·&nbsp; Original board created 31 May 2023 &nbsp;·&nbsp; Web edition published 18 July 2026 &nbsp;·&nbsp; Last updated 23 December 2026 &nbsp;·&nbsp; Web v1.0 &nbsp;·&nbsp; <span class="pc">Original analysis © Guiseppe Garza</span></div>
     <div id="board"></div>
     <a class="backhome" href="./">&larr; Back to home</a>
   </main>
@@ -278,55 +281,10 @@ function render(){
     return `<div class="tier-group"><div class="tier-frame">${cards}</div><div class="tier-flag"><span class="lead"></span><div class="flag-box"><span class="num">${esc(g.tier)}</span>${desc}</div></div></div>`;
   }).join("");
 }
-function revCloudPath(w,h,r){
-  function edge(x0,y0,x1,y1){var L=Math.hypot(x1-x0,y1-y0);if(L<1){return"";}var n=Math.max(1,Math.round(L/(2*r))),s=L/n,ux=(x1-x0)/L,uy=(y1-y0)/L,p="";for(var i=1;i<=n;i++){var ex=x0+ux*s*i,ey=y0+uy*s*i;p+="A"+(s/2).toFixed(2)+" "+(s/2).toFixed(2)+" 0 0 1 "+ex.toFixed(2)+" "+ey.toFixed(2)+" ";}return p;}
-  function corner(x0,y0,x1,y1){var rr=(Math.hypot(x1-x0,y1-y0)/2).toFixed(2);return "A"+rr+" "+rr+" 0 0 1 "+x1.toFixed(2)+" "+y1.toFixed(2)+" ";}
-  var c=r;
-  return "M "+c+" 0 "+edge(c,0,w-c,0)+corner(w-c,0,w,c)+edge(w,c,w,h-c)+corner(w,h-c,w-c,h)+edge(w-c,h,c,h)+corner(c,h,0,h-c)+edge(0,h-c,0,c)+corner(0,c,c,0)+"Z";
-}
-function drawClouds(){
-  document.querySelectorAll(".clips[data-rev]").forEach(function(el){
-    el.querySelectorAll(".revcloud").forEach(function(x){x.remove();});
-    el.style.position="relative";
-    var w=el.offsetWidth,h=el.offsetHeight; if(!w||!h){return;}
-    var padL=44,padR=36,padT=12,padB=46;
-    var frame=el.closest(".tier-frame");
-    if(frame){var cr=el.getBoundingClientRect(),fr=frame.getBoundingClientRect();padL=Math.max(24,(cr.left-fr.left)+20);padR=Math.max(24,(fr.right-cr.right)+16);padB=Math.max(24,(fr.bottom-cr.bottom)+18);}
-    var r=16,W=w+padL+padR,H=h+padT+padB,num=el.getAttribute("data-rev");
-    var dx=W+14,dy=-32;
-    var g='<path d="'+revCloudPath(W-4,H-4,r)+'" transform="translate(2,2)" fill="none" stroke="#d0021b" stroke-width="1.6" stroke-opacity=".8" stroke-linejoin="round"/>';
-    g+='<line x1="'+(W-r-14)+'" y1="10" x2="'+dx+'" y2="'+(dy+13)+'" stroke="#d0021b" stroke-width="1.2" stroke-opacity=".8"/>';
-    g+='<path d="M'+dx+' '+(dy-12)+'L'+(dx-13)+' '+(dy+12)+'L'+(dx+13)+' '+(dy+12)+'Z" fill="none" stroke="#d0021b" stroke-width="1.4" stroke-opacity=".8" stroke-linejoin="round"/>';
-    g+='<text x="'+dx+'" y="'+(dy+8)+'" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#d0021b" fill-opacity=".9">'+num+'</text>';
-    var wrp=document.createElement("div");
-    wrp.innerHTML='<svg class="revcloud" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="left:'+(-padL)+'px;top:'+(-padT)+'px;overflow:visible">'+g+'</svg>';
-    el.appendChild(wrp.firstChild);
-  });
-}
-function drawDoorClouds(){
-  document.querySelectorAll(".databranch[data-rev]").forEach(function(el){
-    el.querySelectorAll(".revcloud").forEach(function(x){x.remove();});
-    el.style.position="relative";
-    var w=el.offsetWidth,h=el.offsetHeight; if(!w||!h){return;}
-    var padL=40,padR=40,padT=14,padB=16,r=15;
-    var W=w+padL+padR,H=h+padT+padB,num=el.getAttribute("data-rev");
-    var dx=W+14,dy=-30;
-    var g='<path d="'+revCloudPath(W-4,H-4,r)+'" transform="translate(2,2)" fill="none" stroke="#d0021b" stroke-width="1.6" stroke-opacity=".8" stroke-linejoin="round"/>';
-    g+='<line x1="'+(W-r-14)+'" y1="10" x2="'+dx+'" y2="'+(dy+13)+'" stroke="#d0021b" stroke-width="1.2" stroke-opacity=".8"/>';
-    g+='<path d="M'+dx+' '+(dy-12)+'L'+(dx-13)+' '+(dy+12)+'L'+(dx+13)+' '+(dy+12)+'Z" fill="none" stroke="#d0021b" stroke-width="1.4" stroke-opacity=".8" stroke-linejoin="round"/>';
-    g+='<text x="'+dx+'" y="'+(dy+8)+'" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#d0021b" fill-opacity=".9">'+num+'</text>';
-    var wrp=document.createElement("div");
-    wrp.innerHTML='<svg class="revcloud" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="left:'+(-padL)+'px;top:'+(-padT)+'px;overflow:visible">'+g+'</svg>';
-    el.appendChild(wrp.firstChild);
-  });
-}
-function drawAllClouds(){drawClouds();drawDoorClouds();}
 render();
-setTimeout(drawAllClouds,60);
-addEventListener("load",drawAllClouds);
-addEventListener("resize",function(){clearTimeout(window._rc);window._rc=setTimeout(drawAllClouds,150);});
 </script>
-<script src="branch-panel.js?v=15" defer></script>
+<script src="revision-clouds.js" defer></script>
+<script src="branch-panel.js?v=16" defer></script>
 <script>(function(){var y=new Date().getFullYear();var e=document.getElementById("copyline");if(e)e.textContent="© "+(y>2026?("2026–"+y):"2026")+" Guiseppe Garza. All rights reserved.";})();</script>
 </body>
 </html>

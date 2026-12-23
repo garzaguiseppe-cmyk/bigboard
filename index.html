@@ -62,22 +62,21 @@
 
   .tile{position:relative;display:block;overflow:hidden;aspect-ratio:3/2;background:#111;cursor:pointer}
   .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease, filter .35s ease;filter:grayscale(15%) brightness(.92)}
-  .tile .ph{position:absolute;inset:0;background:#e9e9e9;border:1.5px dashed #c9c9c9;
+  .tile .ph{position:absolute;inset:0;background:#e9e9e9;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8a8a8a;font-size:13px;text-align:center;padding:16px}
   .tile .ph code{background:#dcdcdc;color:#666;padding:1px 6px;border-radius:3px}
   .tile .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55));
     opacity:.5;transition:opacity .35s ease}
   .tile .label{position:absolute;left:26px;bottom:22px;color:#fff;transform:translateY(10px);opacity:0;
-    transition:transform .35s ease, opacity .35s ease}
-  .tile .label .yr{display:block;font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.14em;opacity:.9}
-  .tile .label .big{display:block;font-weight:700;font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-.01em}
+    transition:transform .35s ease, opacity .35s ease;
+    font-weight:700;font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:-.01em}
   .tile .go{position:absolute;right:26px;bottom:26px;color:#fff;font-family:var(--mono);font-size:13px;
     letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateX(-8px);transition:.35s ease}
 
-  .tile:hover img{transform:scale(1.03);filter:grayscale(0) brightness(1)}
-  .tile:hover .shade{opacity:1}
-  .tile:hover .label{transform:none;opacity:1}
-  .tile:hover .go{opacity:.95;transform:none}
+  .tile:is(:hover,:focus-visible) img{transform:scale(1.03);filter:grayscale(0) brightness(1)}
+  .tile:is(:hover,:focus-visible) .shade{opacity:1}
+  .tile:is(:hover,:focus-visible) .label{transform:none;opacity:1}
+  .tile:is(:hover,:focus-visible) .go{opacity:.95;transform:none}
 
   footer.site{border-top:1px solid var(--line);padding:22px 0 60px;text-align:center;
     color:var(--faint);font-size:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase}
@@ -90,6 +89,16 @@
   .navbox .nb-b{padding:9px 12px;font-size:12.5px;line-height:1.75;color:#333}
   .navbox .nb-b b{font-family:var(--mono);font-weight:700}
   .navbox .nb-b .rc{color:#d0021b}
+  .navbox .touch{display:none}
+  @media (pointer:coarse){
+    .navbox .mouse{display:none}
+    .navbox .touch{display:block}
+  }
+  @media (hover:none), (pointer:coarse), (max-width:600px){
+    .tile .label{left:0;bottom:0;opacity:1;transform:none;background:var(--ink);
+      padding:5px 10px;font:700 15px/1.5 var(--mono);letter-spacing:.04em}
+    .tile .go{display:none}
+  }
   .foot-legal{text-transform:none;letter-spacing:0;margin-top:9px;line-height:1.8;font-size:11.5px}.foot-legal a{border-bottom:1px solid #cfcfcf}
   .tile .ph .ph-t{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.06em;color:#8a8a8a;text-transform:uppercase}
 </style>
@@ -107,12 +116,18 @@
   <main class="wrap">
     <aside class="navbox">
       <div class="nb-h">Navigation</div>
-      <div class="nb-b">
+      <div class="nb-b mouse">
         Each board is one big sheet you fly around.<br>
         <b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M6 11.5V7a1.5 1.5 0 0 1 3 0v3.5M9 10V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V6a1.5 1.5 0 0 1 3 0v4m0-1.4a1.5 1.5 0 0 1 3 0V14a5 5 0 0 1-5 5h-1a4 4 0 0 1-3.3-1.7L5 14.6a1.4 1.4 0 0 1 2.2-1.7L9 14.5"/></svg> Drag</b> &mdash; pan around<br>
         <b>Scroll</b> &mdash; down the page<br>
         <b>&#8984; / Ctrl + scroll</b> &mdash; zoom into an area<br>
         <b class="rc">Data branch</b> &mdash; click a card's red branch to fly to its stats; <b>&times;</b> flies back
+      </div>
+      <div class="nb-b touch">
+        Each board is one big sheet you fly around.<br>
+        <b>Swipe</b> to scroll. <b>Pinch</b> to zoom.<br>
+        Tap a red <b class="rc">Data branch</b> to see the stats.<br>
+        Tap <b>&times;</b> to get back to your spot.
       </div>
     </aside>
     <div class="boards">
@@ -122,7 +137,7 @@
         <div class="ph"><span class="ph-t">2025 Big Board</span></div>
         <img src="bird.jpg" alt="2025 Big Board" onerror="this.style.display='none'">
         <div class="shade"></div>
-        <div class="label"><span class="yr">2025</span><span class="big">2025 Big Board</span></div>
+        <div class="label">2025 Big Board</div>
         <div class="go">View board →</div>
       </a>
 
@@ -131,7 +146,7 @@
         <div class="ph"><span class="ph-t">2024 Big Board</span></div>
         <img src="draftclass.jpg" alt="2024 Big Board" onerror="this.style.display='none'">
         <div class="shade"></div>
-        <div class="label"><span class="yr">2024</span><span class="big">2024 Big Board</span></div>
+        <div class="label">2024 Big Board</div>
         <div class="go">View board →</div>
       </a>
 
@@ -140,7 +155,7 @@
         <div class="ph"><span class="ph-t">2023 Big Board</span></div>
         <img src="class2023.png" alt="2023 Big Board" onerror="this.style.display='none'">
         <div class="shade"></div>
-        <div class="label"><span class="yr">2023</span><span class="big">2023 Big Board</span></div>
+        <div class="label">2023 Big Board</div>
         <div class="go">View board →</div>
       </a>
 
@@ -149,7 +164,7 @@
         <div class="ph"><span class="ph-t">2022 Big Board</span></div>
         <img src="class2022.jpg" alt="2022 Big Board" onerror="this.style.display='none'">
         <div class="shade"></div>
-        <div class="label"><span class="yr">2022</span><span class="big">2022 Big Board</span></div>
+        <div class="label">2022 Big Board</div>
         <div class="go">View board &rarr;</div>
       </a>
 
