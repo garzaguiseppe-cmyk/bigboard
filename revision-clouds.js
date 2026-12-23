@@ -4,11 +4,12 @@
   const compact = matchMedia('(max-width:1100px)');
   const revisions = document.querySelectorAll('.player > [data-rev]');
 
-  function cloudPath(width, height, radius) {
+  function cloudShape(w, h, r, nearX) {
     // Divide each edge into whole semicircles. A single arc rounds each corner.
-    function edge(x, y, endX, endY, count) {
+    const columns = Math.max(1, Math.round((w - 2*r) / (2*r)));
+    const rows = Math.max(1, Math.round((h - 2*r) / (2*r)));
+    function edge(x, y, endX, endY, steps = 1) {
       const length = Math.hypot(endX - x, endY - y);
-      const steps = count || Math.max(1, Math.round(length / (2 * radius)));
       const r = length / (2 * steps);
       let path = '';
       for (let i = 1; i <= steps; i++) {
@@ -18,12 +19,16 @@
       }
       return path;
     }
-    const r = radius, w = width, h = height;
-    return `M${r} 0 ` +
-      edge(r, 0, w-r, 0) + edge(w-r, 0, w, r, 1) +
-      edge(w, r, w, h-r) + edge(w, h-r, w-r, h, 1) +
-      edge(w-r, h, r, h) + edge(r, h, 0, h-r, 1) +
-      edge(0, h-r, 0, r) + edge(0, r, r, 0, 1) + 'Z';
+    const outline = `M${r} 0 ` +
+      edge(r, 0, w-r, 0, columns) + edge(w-r, 0, w, r) +
+      edge(w, r, w, h-r, rows) + edge(w, h-r, w-r, h) +
+      edge(w-r, h, r, h, columns) + edge(r, h, 0, h-r) +
+      edge(0, h-r, 0, r, rows) + edge(0, r, r, 0) + 'Z';
+
+    // Snap to the crest of an actual top arc, including when the sheet resizes.
+    const pitch = (w - 2*r) / columns;
+    const column = Math.max(0, Math.min(columns - 1, Math.floor((nearX - r) / pitch)));
+    return {outline, crestX: r + (column + 0.5) * pitch, crestY: -pitch / 2};
   }
 
   function draw(el) {
@@ -39,8 +44,14 @@
     const bottom = clips && el.matches('.player:last-child > :last-child') ? 45 : 16;
     const width = el.offsetWidth + left + right;
     const height = el.offsetHeight + top + bottom;
-    const x = narrow ? width - 31 : width + 14;
-    const y = clips ? -32 : -30;
+    const x = narrow ? width - 27 : width + 14;
+    const y = -66;
+    const endX = x - 13, endY = y + 12;
+    const inset = 2;
+    const cloud = cloudShape(width-2*inset, height-2*inset, radius, endX-50-inset);
+    const startX = cloud.crestX + inset, startY = cloud.crestY + inset;
+    // Rise vertically out of the scallop, then sweep into the triangle's left corner.
+    const leader = `M${startX} ${startY} C${startX} ${startY-30} ${endX-14} ${endY+19} ${endX} ${endY}`;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('class', 'revcloud');
     svg.setAttribute('aria-hidden', 'true');
@@ -50,8 +61,8 @@
     svg.style.top = -(top + el.clientTop) + 'px';
     svg.innerHTML = `
       <g fill="none" stroke="#d0021b" stroke-opacity=".8" stroke-linejoin="round">
-        <path d="${cloudPath(width-4, height-4, radius)}" transform="translate(2,2)" stroke-width="1.6"/>
-        <line x1="${x - 43}" y1="10" x2="${x}" y2="${y+13}" stroke-width="1.2"/>
+        <path d="${cloud.outline}" transform="translate(${inset},${inset})" stroke-width="1.6"/>
+        <path d="${leader}" stroke-width="1.3" stroke-linecap="round"/>
         <path d="M${x} ${y-12}l-13 24h26Z" stroke-width="1.4"/>
       </g>
       <text x="${x}" y="${y+8}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif"

@@ -23,16 +23,20 @@
   .contact-list{list-style:none;padding:0;margin:0}
   .contact-list li{border-top:1px solid var(--line);padding:18px 0;display:flex;align-items:baseline;gap:16px}
   .contact-list li:last-child{border-bottom:1px solid var(--line)}
-  .contact-list .lab{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);flex:0 0 96px}
+  .contact-list .lab{font-family:var(--sans);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);flex:0 0 96px}
   .contact-list a{font-size:18px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px}
   .contact-list a.soon{color:var(--faint);font-weight:400;border-bottom:2px solid var(--line)}
 
+  @media (max-width:388px){
+    .contact-list li{flex-direction:column;gap:4px}
+    .contact-list .lab{flex-basis:auto}
+  }
   .msg{margin:38px 0 0;display:flex;flex-direction:column;gap:12px;max-width:540px}
-  .msg .lab{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .msg .lab{font-family:var(--sans);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
   .msg input,.msg textarea{font-family:var(--sans);font-size:15px;padding:11px 13px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
   .msg textarea{resize:vertical;min-height:130px}
   .msg input:focus,.msg textarea:focus{outline:none;border-color:var(--accent)}
-  .msg button{align-self:flex-start;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
+  .msg button{align-self:flex-start;font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 22px;cursor:pointer}
   .msg button:hover{background:var(--accent)}
   .msg .hint{font-size:13px;color:var(--muted);min-height:18px}
 

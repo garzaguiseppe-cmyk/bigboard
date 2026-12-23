@@ -79,7 +79,7 @@
   .tier-flag{flex:0 0 236px;display:flex;align-items:center}
   .tier-flag .lead{flex:0 0 30px;height:3px;background:var(--rule)}
   .tier-flag .flag-box{flex:1;border:3px solid var(--rule);border-radius:14px;padding:12px 15px;background:var(--paper)}
-  .tier-flag .num{display:block;font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:18px;line-height:1}
+  .tier-flag .num{display:block;font-family:var(--sans);font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:18px;line-height:1}
   .tier-flag .desc{display:block;margin-top:7px;font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.35}
   .tier-flag .desc.todo{color:var(--faint)}
   @media (max-width:860px){
@@ -96,15 +96,14 @@
     align-items:center;justify-content:center;gap:6px;color:var(--faint);text-align:center;font-size:13px;padding:12px}
   .hero .ph .big{font-family:var(--mono);font-weight:700;font-size:40px;color:#dcdcdc;line-height:1}
   .hero .ph code{background:#ececec;color:#777;padding:1px 6px;border-radius:3px;font-size:12px}
-  .rankchip{position:absolute;top:0;left:0;z-index:2;font-family:var(--mono);font-weight:700;font-size:15px;
+  .rankchip{position:absolute;top:0;left:0;z-index:2;font-family:var(--sans);font-weight:700;font-size:15px;
     background:var(--ink);color:#fff;padding:5px 10px;letter-spacing:.04em}
 
   .name{font-family:var(--sans);font-weight:700;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;
     margin:16px 0 6px;line-height:1.1}
-  .name .num{font-family:var(--mono)}
   .name .todo{color:var(--faint)}
   .comp{font-family:var(--sans);font-size:15px;color:var(--ink);margin:0 0 4px}
-  .comp .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+  .comp .lab{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px}
   .comp .empty{color:var(--faint)}
   .note{font-family:var(--sans);color:#333;font-size:15px;margin:8px 0 16px;max-width:64ch}
 
@@ -131,10 +130,10 @@
   main.wrap{position:relative}
   .revtable{position:absolute;top:8px;right:0;width:252px;background:var(--paper);border:2px solid var(--ink);
     border-radius:9px;overflow:hidden;z-index:6;font-family:var(--sans)}
-  .revtable .rt-h{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-bottom:1.5px solid var(--ink)}
+  .revtable .rt-h{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-bottom:1.5px solid var(--ink)}
   .revtable table{width:100%;border-collapse:collapse}
   .revtable td{padding:5px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.32;font-size:11px}
-  .revtable td.n{font-family:var(--mono);font-weight:700;color:var(--red);width:22px}
+  .revtable td.n{color:#d0021b;font-weight:700;width:30px;padding-inline:4px;text-align:center;vertical-align:middle;border-right:1px solid var(--line)}
   .revtable td.d{color:var(--faint);text-align:right;white-space:nowrap;width:52px;font-size:10px}
   .rev{color:var(--red)}
   @media (max-width:980px){ main.wrap{position:static} .revtable{position:static;width:auto;margin:16px 0 0} }
@@ -143,16 +142,16 @@
   .databranch{display:block;position:relative;margin:14px 0 8px;border:2px solid var(--red);border-radius:12px;
     padding:13px 16px;background:#fff;text-decoration:none;color:var(--ink);max-width:60ch;transition:background .15s,box-shadow .15s}
   .databranch:hover{background:#fff5f5;box-shadow:0 3px 14px rgba(208,2,27,.12)}
-  .databranch .db-k{display:block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+  .databranch .db-k{display:block;font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
   .databranch .db-t{display:block;font-size:13.5px;color:#333;margin:5px 0 8px;line-height:1.4}
-  .databranch .db-go{display:block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em}
+  .databranch .db-go{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.04em}
   /* Leave room above the cloud for its revision triangle and leader. */
-  .player > [data-rev]{position:relative;margin-top:62px}
+  .player > [data-rev]{position:relative;margin-top:100px}
   .tier-frame .player:last-child .databranch[data-rev]{margin-bottom:18px}
   .revcloud{position:absolute;pointer-events:none;overflow:visible;z-index:3}
   :root{--red:#d0021b}
   .foot-legal{text-transform:none;letter-spacing:0;margin-top:9px;line-height:1.8;font-size:11.5px}.foot-legal a{border-bottom:1px solid #cfcfcf}
-  .provenance{font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:#9a9a9a;margin:8px 0 0;line-height:1.5;text-transform:none}.provenance .pc{color:#666;font-weight:700}
+  .provenance{font-family:var(--sans);font-size:11px;letter-spacing:.03em;color:#9a9a9a;margin:8px 0 0;line-height:1.5;text-transform:none}.provenance .pc{color:#666;font-weight:700}
 </style>
 <script defer src="consent.js?v=1"></script>
 </head>
@@ -166,10 +165,10 @@
 
   <main class="wrap">
     <aside class="revtable">
-      <div class="rt-h">Revisions &#9651;</div>
+      <div class="rt-h">Revisions</div>
       <table><tbody>
-        <tr><td class="n">&#9651;1</td><td>Tari Eason &mdash; data branch added</td><td class="d">Jul 2026</td></tr>
-        <tr><td class="n">&#9651;2</td><td>Williams, Kessler &amp; Chet &mdash; data branches</td><td class="d">Jul 2026</td></tr>
+        <tr><td class="n">1</td><td>Tari Eason &mdash; data branch added</td><td class="d">Jul 2026</td></tr>
+        <tr><td class="n">2</td><td>Williams, Kessler &amp; Chet &mdash; data branches</td><td class="d">Jul 2026</td></tr>
       </tbody></table>
     </aside>
     <h1 class="title">2022 NBA<br>Draft<br>Big Board</h1>
@@ -294,8 +293,8 @@ function render(){
 }
 render();
 </script>
-<script src="revision-clouds.js" defer></script>
-<script src="branch-panel.js?v=16" defer></script>
+<script src="revision-clouds.js?v=2" defer></script>
+<script src="branch-panel.js?v=17" defer></script>
 <script>(function(){var y=new Date().getFullYear();var e=document.getElementById("copyline");if(e)e.textContent="© "+(y>2026?("2026–"+y):"2026")+" Guiseppe Garza. All rights reserved.";})();</script>
 </body>
 </html>
