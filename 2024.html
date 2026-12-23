@@ -100,8 +100,8 @@
   .name{font-family:var(--sans);font-weight:700;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.01em;
     margin:16px 0 6px;line-height:1.1}
   .name .todo{color:var(--faint)}
-  .comp{font-family:var(--sans);font-size:15px;color:var(--ink);margin:0 0 4px}
-  .comp .lab{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+  .comp{font-family:var(--sans);font-size:16px;font-weight:700;line-height:1.4;color:var(--ink);margin:8px 0 4px}
+  .comp .lab{font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .comp .empty{color:var(--faint)}
   .note{font-family:var(--sans);color:#333;font-size:15px;margin:8px 0 16px;max-width:64ch}
 
@@ -313,7 +313,7 @@ function playerHTML(p, rank){
   const name = blank
     ? `<div class="name"><span class="num">${rank}.</span> <span class="todo">Add player</span></div>`
     : `<div class="name"><span class="num">${rank}.</span> ${esc(p.name)}</div>`;
-  const comp = p.comp?`<div class="comp"><span class="lab">Realistic Comp</span>${esc(p.comp)}</div>`:``;
+  const comp = p.comp?`<div class="comp"><span class="lab">Realistic Comp:</span>&nbsp;${esc(p.comp)}</div>`:``;
   const note = p.note?`<p class="note">${esc(p.note).split(String.fromCharCode(10)).join('<br>')}</p>`:``;
   const branch = p.branch?`<a class="databranch" href="#branch" data-branch="${esc(p.branch)}"${p.branchRev?` data-rev="${esc(String(p.branchRev))}"`:``}><span class="db-k">&#9635; The Data Branch</span><span class="db-t">${esc(p.branchText)}</span><span class="db-go">Compare players &rarr;</span></a>`:``;
   const clipsHTML = (p.noClips || !(p.clips&&p.clips.some(c=>(c.label&&c.label.trim())||(c.url&&c.url.trim())))) ? `` : `<div class="clips">${p.clips.map(clipHTML).join("")}</div>`;
